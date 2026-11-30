@@ -1,0 +1,76 @@
+"""双格式 JCL 流式解析器包统一导出入口（纯内存核心层）。"""
+
+from app.core.parser.adapters import (
+    DEFAULT_MAX_DECOMPRESSED_BYTES,
+    JX3BOX_CSV_HEADERS_34,
+    JclRawAdapter,
+    Jx3boxCsvAdapter,
+    LogFormat,
+    detect_log_format,
+    iter_event_streams,
+    parse_lua_table,
+    parse_value_details,
+)
+from app.core.parser.entity_resolver import EntityResolver, FormationPartyClusterer
+from app.core.parser.fight_splitter import (
+    LogInputSource,
+    assemble_raid_progress,
+    compute_fight_fingerprint,
+    parse_and_assemble_batch,
+    parse_log_source,
+    split_fights_from_events,
+)
+from app.core.parser.snapshot_io import (
+    empty_canonical_dataframe,
+    ensure_canonical_dataframe,
+    read_fight_snapshot,
+    write_fight_snapshot,
+)
+from app.core.parser.types import (
+    CANONICAL_COLUMNS,
+    CANONICAL_SCHEMA,
+    BossProgressSummary,
+    CanonicalEventType,
+    DecompressionLimitExceededError,
+    EventFlags,
+    ParsedFight,
+    PullOutcome,
+    RaidProgressAssembly,
+    RawStreamEvent,
+    ResolvedPlayer,
+)
+
+__all__ = [
+    "CANONICAL_COLUMNS",
+    "CANONICAL_SCHEMA",
+    "DEFAULT_MAX_DECOMPRESSED_BYTES",
+    "JX3BOX_CSV_HEADERS_34",
+    "BossProgressSummary",
+    "CanonicalEventType",
+    "DecompressionLimitExceededError",
+    "EntityResolver",
+    "EventFlags",
+    "FormationPartyClusterer",
+    "JclRawAdapter",
+    "Jx3boxCsvAdapter",
+    "LogFormat",
+    "LogInputSource",
+    "ParsedFight",
+    "PullOutcome",
+    "RaidProgressAssembly",
+    "RawStreamEvent",
+    "ResolvedPlayer",
+    "assemble_raid_progress",
+    "compute_fight_fingerprint",
+    "detect_log_format",
+    "empty_canonical_dataframe",
+    "ensure_canonical_dataframe",
+    "iter_event_streams",
+    "parse_and_assemble_batch",
+    "parse_log_source",
+    "parse_lua_table",
+    "parse_value_details",
+    "read_fight_snapshot",
+    "split_fights_from_events",
+    "write_fight_snapshot",
+]
