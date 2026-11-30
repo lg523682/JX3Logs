@@ -16,7 +16,13 @@
 data/raw/
 data/parquet/
 data/uploads/
+data/storage/
 tmp/
+
+# --- 本地 SQLite 迁移校验与单测临时数据库 ---
+*.db
+*.db-journal
+*.sqlite3
 
 # --- 游戏客户端解包图片与本地静态图标挂载目录（IP 合规红线） ---
 frontend/public/jx3_assets/

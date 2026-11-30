@@ -48,6 +48,18 @@ jobs:
       - name: Mypy strict type check
         run: uv run mypy app
 
+      - name: Mypy strict type check (tests)
+        run: uv run mypy tests
+
+      - name: Alembic migration smoke (upgrade -> downgrade -> upgrade)
+        env:
+          DATABASE_URL: sqlite+aiosqlite:///./ci_alembic_check.db
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+          rm -f ci_alembic_check.db
+
       - name: Pytest suite
         run: uv run pytest -v
 
