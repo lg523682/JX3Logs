@@ -1,0 +1,58 @@
+# ==============================================================================
+# JX3Logs Git 忽略规则（合规门禁：严禁提交真实日志、Parquet、客户端解包图标与密钥）
+# ==============================================================================
+
+# --- 环境变量与本地密钥 ---
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# --- 真实战斗日志与列式快照数据（严禁提交至公开仓库） ---
+*.jcl
+*.jcl.gz
+*.jcl.zst
+*.parquet
+data/raw/
+data/parquet/
+data/uploads/
+tmp/
+
+# --- 游戏客户端解包图片与本地静态图标挂载目录（IP 合规红线） ---
+frontend/public/jx3_assets/
+frontend/public/icons/jx3/
+assets/jx3_icons/
+static/jx3_assets/
+
+# --- Python 缓存、虚拟环境与测试产物 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Node / 前端依赖与构建产物 ---
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
+*.tsbuildinfo
+
+# --- 编辑器、操作系统与本地日志 ---
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

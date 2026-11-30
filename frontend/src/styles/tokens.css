@@ -1,0 +1,55 @@
+/**
+ * 前端主题 Token 占位文件（UI 视觉与最终排版暂定）。
+ *
+ * 说明：
+ * - 严禁在组件内硬编码具体主题配色，也不仿照 FFLogs 的页面视觉与排版；
+ * - 待后续 UI/UX 专项设计定稿后，仅需统一替换本文件中的 CSS Variables 即可完成全站换肤。
+ */
+
+:root {
+  /* 基础中性画布与表面色 Token（暂定占位值） */
+  --jx-bg-canvas: #f8fafc;
+  --jx-bg-surface: #ffffff;
+  --jx-bg-subtle: #f1f5f9;
+  --jx-border-default: #e2e8f0;
+  --jx-border-strong: #cbd5e1;
+
+  /* 文本层级 Token */
+  --jx-text-primary: #0f172a;
+  --jx-text-secondary: #475569;
+  --jx-text-muted: #64748b;
+
+  /* 强调色与语义色 Token */
+  --jx-accent-primary: #2563eb;
+  --jx-accent-primary-hover: #1d4ed8;
+  --jx-accent-soft: #eff6ff;
+  --jx-status-ok: #15803d;
+  --jx-status-warn: #b45309;
+
+  /* 布局与几何尺度 Token */
+  --jx-shell-max-width: 1200px;
+  --jx-radius-sm: 6px;
+  --jx-radius-md: 10px;
+  --jx-radius-lg: 14px;
+  --jx-shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.16);
+
+  /* 字体 Token */
+  --jx-font-sans:
+    "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --jx-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+/* 预留深色主题 Token 挂载点（待后续 UI 设计稿定稿启用） */
+[data-theme="dark"] {
+  --jx-bg-canvas: #0f172a;
+  --jx-bg-surface: #1e293b;
+  --jx-bg-subtle: #334155;
+  --jx-border-default: #334155;
+  --jx-border-strong: #475569;
+  --jx-text-primary: #f8fafc;
+  --jx-text-secondary: #cbd5e1;
+  --jx-text-muted: #94a3b8;
+  --jx-accent-primary: #60a5fa;
+  --jx-accent-primary-hover: #93c5fd;
+  --jx-accent-soft: rgba(96, 165, 250, 0.14);
+}

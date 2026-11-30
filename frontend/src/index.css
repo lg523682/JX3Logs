@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--jx-bg-canvas);
+    color: var(--jx-text-primary);
+    font-family: var(--jx-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.jx-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

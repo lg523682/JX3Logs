@@ -1,0 +1,94 @@
+name: CI Quality Gates
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  infra-check:
+    name: Docker Compose 校验
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config -q
+
+  backend-checks:
+    name: Backend (Ruff + Mypy + Pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Setup Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies
+        run: uv sync --frozen --python 3.12
+
+      - name: Ruff lint check
+        run: uv run ruff check .
+
+      - name: Mypy strict type check
+        run: uv run mypy app
+
+      - name: Pytest suite
+        run: uv run pytest -v
+
+  frontend-checks:
+    name: Frontend (TSC + ESLint + Vitest + Dual-Mode Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript strict check
+        run: pnpm tsc --noEmit
+
+      - name: ESLint check
+        run: pnpm lint
+
+      - name: Vitest unit tests
+        run: pnpm test -- --run
+
+      - name: Build (default jx3_assets mode)
+        run: pnpm build
+
+      - name: Build (builtin_svg fallback escape-hatch mode)
+        env:
+          VITE_ICON_SOURCE: builtin_svg
+        run: pnpm build
