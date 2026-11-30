@@ -33,6 +33,26 @@ class AsyncCounterStore(Protocol):
     async def ttl(self, name: str) -> int: ...
 
 
+class InMemoryCounterStore:
+    """进程内内存计数存储（用于单元测试及本地无 Redis 降级模式）。"""
+
+    def __init__(self) -> None:
+        self._counts: dict[str, int] = {}
+        self._ttls: dict[str, int] = {}
+
+    async def incr(self, name: str) -> int:
+        val = self._counts.get(name, 0) + 1
+        self._counts[name] = val
+        return val
+
+    async def expire(self, name: str, time: int) -> bool:
+        self._ttls[name] = time
+        return True
+
+    async def ttl(self, name: str) -> int:
+        return self._ttls.get(name, -1)
+
+
 class _RedisCounterAdapter:
     """将 redis.asyncio.Redis 桥接为严格类型的 AsyncCounterStore。"""
 
@@ -169,3 +189,8 @@ class FairRateLimiter:
             )
             raise RateLimitExceededError(retry_after_seconds=decision.retry_after_seconds)
         return decision
+
+    async def check_upload_quota(self, client_fingerprint: str) -> RateLimitDecision:
+        """联合校验上传短时窗口与单日配额，任一超限均抛出 HTTP 429。"""
+        await self.enforce(client_fingerprint=client_fingerprint, scope="upload_window")
+        return await self.enforce(client_fingerprint=client_fingerprint, scope="upload_daily")

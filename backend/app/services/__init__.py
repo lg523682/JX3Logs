@@ -1,1 +1,72 @@
-"""后端服务层包。"""
+"""后端应用服务层统一导出。"""
+
+from app.services.anonymize import ReportAnonymizer, assert_no_real_names_leaked
+from app.services.auth import (
+    TokenClaims,
+    TokenPair,
+    assert_can_delete_report,
+    assert_can_modify_character_gear,
+    assert_can_modify_scoring_preset,
+    assert_can_update_opt_out,
+    authenticate_user,
+    create_access_token,
+    create_refresh_token,
+    decode_token,
+    get_user_by_token,
+    hash_password,
+    issue_token_pair,
+    refresh_user_tokens,
+    register_user,
+    require_authenticated_user,
+    resolve_optional_user,
+    verify_password,
+)
+from app.services.dedup import FightDedupDecision, check_fight_dedup, compute_fight_fingerprint
+from app.services.rate_limit import AsyncCounterStore, FairRateLimiter, InMemoryCounterStore
+from app.services.storage import (
+    LocalDiskStorage,
+    MinioObjectStorage,
+    ObjectStorageBackend,
+    build_parquet_key,
+    build_raw_log_key,
+    build_storage,
+    store_raw_upload,
+    validate_decompressed_size,
+)
+
+__all__ = [
+    "AsyncCounterStore",
+    "FairRateLimiter",
+    "FightDedupDecision",
+    "InMemoryCounterStore",
+    "LocalDiskStorage",
+    "MinioObjectStorage",
+    "ObjectStorageBackend",
+    "ReportAnonymizer",
+    "TokenClaims",
+    "TokenPair",
+    "assert_can_delete_report",
+    "assert_can_modify_character_gear",
+    "assert_can_modify_scoring_preset",
+    "assert_can_update_opt_out",
+    "assert_no_real_names_leaked",
+    "authenticate_user",
+    "build_parquet_key",
+    "build_raw_log_key",
+    "build_storage",
+    "check_fight_dedup",
+    "compute_fight_fingerprint",
+    "create_access_token",
+    "create_refresh_token",
+    "decode_token",
+    "get_user_by_token",
+    "hash_password",
+    "issue_token_pair",
+    "refresh_user_tokens",
+    "register_user",
+    "require_authenticated_user",
+    "resolve_optional_user",
+    "store_raw_upload",
+    "validate_decompressed_size",
+    "verify_password",
+]

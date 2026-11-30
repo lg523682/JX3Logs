@@ -95,6 +95,39 @@ class Settings(BaseSettings):
         description="单 IP 短时窗口内最大重算请求次数",
     )
 
+    # --- 轻量 JWT 账号鉴权配置 ---
+    jwt_secret_key: str = Field(
+        default="jx3logs-dev-only-jwt-secret-change-in-production",
+        description="JWT 签名密钥（生产环境必须通过环境变量覆盖）",
+    )
+    jwt_algorithm: str = Field(default="HS256", description="JWT 签名算法")
+    jwt_access_expire_minutes: int = Field(
+        default=60,
+        ge=5,
+        description="Access Token 有效期（分钟）",
+    )
+    jwt_refresh_expire_days: int = Field(
+        default=14,
+        ge=1,
+        description="Refresh Token 有效期（天）",
+    )
+
+    # --- 本地对象存储回退与上传解压安全配置 ---
+    local_storage_dir: str = Field(
+        default="./data/storage",
+        description="本地对象存储回退根目录（当 MinIO 未启用或本地开发测试时使用）",
+    )
+    use_local_storage_fallback: bool = Field(
+        default=False,
+        description="是否强制使用本地磁盘对象存储后端",
+    )
+    max_decompressed_mb: int = Field(
+        default=500,
+        ge=1,
+        le=2048,
+        description="流式解压硬上限（MB，防 Gzip/ZIP 压缩炸弹，超限熔断返回 413）",
+    )
+
     # --- 三级存储生命周期策略 ---
     raw_log_retention_hours: int = Field(
         default=24,
