@@ -418,7 +418,7 @@ cd ../frontend && pnpm tsc --noEmit && pnpm lint && pnpm build
 
 ## 附录 A · 通用全局 AI 协作规则模板（`AGENTS.md`）
 
-在正式启动 Step 01 时，将下方内容保存至仓库根目录 `e:\JX3Logs\AGENTS.md`（并可同步给任何 AI 编码工具作为持久上下文约束）：
+在正式启动 Step 01 时，将下方内容保存至仓库根目录 `AGENTS.md`（并可同步给任何 AI 编码工具作为持久上下文约束）：
 
 ```markdown
 # AGENTS.md —— 本仓库 AI 编码强制工作规范
