@@ -1,0 +1,55 @@
+{
+  "boss_id": 139378,
+  "boss_index": 4,
+  "boss_name": "阿史那承庆",
+  "difficulty": "HEROIC_25",
+  "alt_boss_ids": [],
+  "melee_auto_attack_skill_ids": [46450],
+  "invuln_buff_ids": [90004],
+  "penetrate_skill_ids": [46455],
+  "instant_kill_skill_ids": [46456],
+  "avoidable_skills": [
+    {
+      "skill_id": 46451,
+      "name": "烈焰扫射",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避烈焰扫射范围"
+    },
+    {
+      "skill_id": 46452,
+      "name": "飞隼俯冲",
+      "severity": "MEDIUM",
+      "default_penalty_note": "未规避飞隼俯冲落点"
+    }
+  ],
+  "priority_adds": [
+    {
+      "npc_template_id": 139394,
+      "name": "伏焰",
+      "melee_grace_ms": 1500,
+      "ranged_grace_ms": 800
+    },
+    {
+      "npc_template_id": 139404,
+      "name": "玄隼",
+      "melee_grace_ms": 1800,
+      "ranged_grace_ms": 800
+    },
+    {
+      "npc_template_id": 139398,
+      "name": "炽虎",
+      "melee_grace_ms": 1500,
+      "ranged_grace_ms": 800
+    }
+  ],
+  "interrupt_skills": [46453],
+  "dispel_debuffs": [
+    {
+      "buff_id": 46454,
+      "name": "灼魂印记",
+      "must_dispel": true,
+      "forbid_dispel": false
+    }
+  ],
+  "high_pressure_skills": [46455, 46457]
+}

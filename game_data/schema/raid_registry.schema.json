@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/raid_registry.schema.json",
+  "title": "RaidRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["patch_version", "raids"],
+  "properties": {
+    "patch_version": { "type": "string", "minLength": 1 },
+    "raids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "raid_id",
+          "raid_name",
+          "difficulty",
+          "reset_wipe_max_duration_ms",
+          "reset_wipe_max_hp_loss_pct",
+          "friendly_helper_npcs",
+          "bosses"
+        ],
+        "properties": {
+          "raid_id": { "type": "integer", "minimum": 1 },
+          "raid_name": { "type": "string", "minLength": 1 },
+          "difficulty": { "type": "string", "enum": ["HEROIC_25", "NORMAL_25", "NORMAL_10"] },
+          "reset_wipe_max_duration_ms": { "type": "integer", "minimum": 1000 },
+          "reset_wipe_max_hp_loss_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "friendly_helper_npcs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "bosses": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "boss_index",
+                "boss_id",
+                "name",
+                "alt_boss_ids",
+                "priority_add_ids",
+                "phases",
+                "encounter_file"
+              ],
+              "properties": {
+                "boss_index": { "type": "integer", "minimum": 1 },
+                "boss_id": { "type": "integer", "minimum": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "alt_boss_ids": {
+                  "type": "array",
+                  "items": { "type": "integer", "minimum": 1 }
+                },
+                "priority_add_ids": {
+                  "type": "array",
+                  "items": { "type": "integer", "minimum": 1 }
+                },
+                "phases": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "encounter_file": { "type": "string", "pattern": "^encounters/.+\\.json$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/kungfu_registry.schema.json",
+  "title": "KungfuRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["patch_version", "kungfus"],
+  "properties": {
+    "patch_version": { "type": "string", "minLength": 1 },
+    "kungfus": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kungfu_id",
+          "name",
+          "sect",
+          "role",
+          "range_type",
+          "damage_type",
+          "primary_stat",
+          "core_dot_buff_ids",
+          "burst_buff_ids",
+          "self_mitigation_buff_ids",
+          "default_prior_stats"
+        ],
+        "properties": {
+          "kungfu_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "sect": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "enum": ["DPS", "HEALER", "TANK"] },
+          "range_type": { "type": "string", "enum": ["MELEE", "RANGED"] },
+          "damage_type": { "type": "string", "enum": ["PHYSICAL", "MAGICAL", "HYBRID"] },
+          "primary_stat": {
+            "type": "string",
+            "enum": ["STRENGTH", "AGILITY", "VITALITY", "SPIRIT", "SPUNK"]
+          },
+          "core_dot_buff_ids": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "burst_buff_ids": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "self_mitigation_buff_ids": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "default_prior_stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gear_score",
+              "max_hp",
+              "base_attack",
+              "final_attack",
+              "crit_rate",
+              "crit_effect",
+              "overcome_rate",
+              "strain_rate",
+              "haste_rating",
+              "base_defense_reduction"
+            ],
+            "properties": {
+              "gear_score": { "type": "integer", "minimum": 1 },
+              "max_hp": { "type": "integer", "minimum": 1 },
+              "base_attack": { "type": "number", "minimum": 0 },
+              "final_attack": { "type": "number", "minimum": 0 },
+              "crit_rate": { "type": "number", "minimum": 0, "maximum": 1.0 },
+              "crit_effect": { "type": "number", "minimum": 1.0, "maximum": 3.5 },
+              "overcome_rate": { "type": "number", "minimum": 0 },
+              "strain_rate": { "type": "number", "minimum": 0 },
+              "haste_rating": { "type": "integer", "minimum": 0 },
+              "base_defense_reduction": { "type": "number", "minimum": 0, "maximum": 0.9 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

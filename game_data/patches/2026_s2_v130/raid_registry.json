@@ -1,0 +1,60 @@
+{
+  "patch_version": "2026_s2_v130",
+  "raids": [
+    {
+      "raid_id": 202601,
+      "raid_name": "25人英雄·洛阳之战",
+      "difficulty": "HEROIC_25",
+      "reset_wipe_max_duration_ms": 15000,
+      "reset_wipe_max_hp_loss_pct": 2.0,
+      "friendly_helper_npcs": ["李复", "玄天剑符"],
+      "bosses": [
+        {
+          "boss_index": 1,
+          "boss_id": 139360,
+          "name": "突利和顺",
+          "alt_boss_ids": [],
+          "priority_add_ids": [],
+          "phases": ["P1", "P2"],
+          "encounter_file": "encounters/boss_01.json"
+        },
+        {
+          "boss_index": 2,
+          "boss_id": 139382,
+          "name": "田承嗣",
+          "alt_boss_ids": [],
+          "priority_add_ids": [140386, 141799],
+          "phases": ["P1", "P2"],
+          "encounter_file": "encounters/boss_02.json"
+        },
+        {
+          "boss_index": 3,
+          "boss_id": 139373,
+          "name": "伊曼·寂夜 / 伊曼·逐焰",
+          "alt_boss_ids": [139376],
+          "priority_add_ids": [139716],
+          "phases": ["P1", "P2"],
+          "encounter_file": "encounters/boss_03.json"
+        },
+        {
+          "boss_index": 4,
+          "boss_id": 139378,
+          "name": "阿史那承庆",
+          "alt_boss_ids": [],
+          "priority_add_ids": [139394, 139404, 139398],
+          "phases": ["P1", "P2"],
+          "encounter_file": "encounters/boss_04.json"
+        },
+        {
+          "boss_index": 5,
+          "boss_id": 139365,
+          "name": "史朝义",
+          "alt_boss_ids": [],
+          "priority_add_ids": [139363, 139918],
+          "phases": ["P1", "P2", "P3"],
+          "encounter_file": "encounters/boss_05.json"
+        }
+      ]
+    }
+  ]
+}

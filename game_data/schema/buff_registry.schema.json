@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/buff_registry.schema.json",
+  "title": "BuffRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["patch_version", "buffs"],
+  "properties": {
+    "patch_version": { "type": "string", "minLength": 1 },
+    "buffs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "buff_id",
+          "name",
+          "category",
+          "scope",
+          "stack_rule",
+          "snapshot_type",
+          "is_burst_window",
+          "effects"
+        ],
+        "properties": {
+          "buff_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": [
+              "RAID_DAMAGE_BUFF",
+              "PARTY_DAMAGE_BUFF",
+              "TARGET_VULNERABILITY",
+              "FORMATION",
+              "MITIGATION",
+              "SHIELD",
+              "BATTLE_REZ",
+              "CONSUMABLE"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["RAID", "PARTY", "SINGLE", "SELF", "TARGET_DEBUFF"]
+          },
+          "stack_rule": {
+            "type": "string",
+            "enum": ["MAX_ONLY", "STACK", "EXCLUSIVE"]
+          },
+          "snapshot_type": {
+            "type": "string",
+            "enum": ["DYNAMIC", "ON_CAST_SNAPSHOT"]
+          },
+          "is_burst_window": { "type": "boolean" },
+          "max_stacks": { "type": "integer", "minimum": 1 },
+          "conflict_group": { "type": ["string", "null"] },
+          "mitigation_channel": {
+            "type": ["string", "null"],
+            "enum": ["NORMAL_MITIGATION", "SHIELD", "INVULN", null]
+          },
+          "mitigation_ratio": { "type": ["number", "null"], "minimum": 0, "maximum": 1.0 },
+          "causes_heal_absorb": { "type": "boolean" },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["stat", "value_type", "value"],
+              "properties": {
+                "stat": {
+                  "type": "string",
+                  "enum": [
+                    "ATTACK_PCT",
+                    "ATTACK_FLAT",
+                    "PRIMARY_STAT_FLAT",
+                    "OVERCOME_PCT",
+                    "OVERCOME_RATING",
+                    "STRAIN_PCT",
+                    "STRAIN_RATING",
+                    "CRIT_RATE",
+                    "CRIT_EFFECT",
+                    "TARGET_DEFENSE_IGNORE_PCT",
+                    "TARGET_DMG_TAKEN_PCT",
+                    "INDEPENDENT_DMG_PCT",
+                    "HASTE_PCT",
+                    "MITIGATION_PCT",
+                    "SHIELD_ABSORB",
+                    "BATTLE_REZ_READY"
+                  ]
+                },
+                "value_type": {
+                  "type": "string",
+                  "enum": ["FIXED", "PER_STACK", "DYNAMIC_BY_LEVEL"]
+                },
+                "value": { "type": "number" },
+                "value_formula": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "boss_id": 139360,
+  "boss_index": 1,
+  "boss_name": "突利和顺",
+  "difficulty": "HEROIC_25",
+  "alt_boss_ids": [],
+  "melee_auto_attack_skill_ids": [46429],
+  "invuln_buff_ids": [90001],
+  "penetrate_skill_ids": [45496],
+  "instant_kill_skill_ids": [45490],
+  "avoidable_skills": [
+    {
+      "skill_id": 45462,
+      "name": "潜渊之刺",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避潜渊之刺范围"
+    },
+    {
+      "skill_id": 45492,
+      "name": "倒悬之墨",
+      "severity": "MEDIUM",
+      "default_penalty_note": "未规避倒悬之墨范围"
+    },
+    {
+      "skill_id": 45494,
+      "name": "浊浪登天",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避浊浪登天区域"
+    }
+  ],
+  "priority_adds": [],
+  "interrupt_skills": [45485],
+  "dispel_debuffs": [
+    {
+      "buff_id": 45489,
+      "name": "死水微澜",
+      "must_dispel": true,
+      "forbid_dispel": false
+    }
+  ],
+  "high_pressure_skills": [45487, 45493, 45495, 45496]
+}

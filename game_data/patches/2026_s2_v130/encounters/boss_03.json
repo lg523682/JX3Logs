@@ -1,0 +1,43 @@
+{
+  "boss_id": 139373,
+  "boss_index": 3,
+  "boss_name": "伊曼·寂夜 / 伊曼·逐焰",
+  "difficulty": "HEROIC_25",
+  "alt_boss_ids": [139376],
+  "melee_auto_attack_skill_ids": [46440],
+  "invuln_buff_ids": [90003],
+  "penetrate_skill_ids": [46445],
+  "instant_kill_skill_ids": [46446],
+  "avoidable_skills": [
+    {
+      "skill_id": 46441,
+      "name": "寂夜斩影",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避寂夜斩影范围"
+    },
+    {
+      "skill_id": 46442,
+      "name": "逐焰火环",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避逐焰火环区域"
+    }
+  ],
+  "priority_adds": [
+    {
+      "npc_template_id": 139716,
+      "name": "锁链",
+      "melee_grace_ms": 1200,
+      "ranged_grace_ms": 700
+    }
+  ],
+  "interrupt_skills": [46443],
+  "dispel_debuffs": [
+    {
+      "buff_id": 46444,
+      "name": "炽焰印记",
+      "must_dispel": true,
+      "forbid_dispel": false
+    }
+  ],
+  "high_pressure_skills": [46445, 46447]
+}

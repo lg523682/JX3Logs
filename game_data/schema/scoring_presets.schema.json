@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/scoring_presets.schema.json",
+  "title": "ScoringPresets",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["patch_version", "grade_thresholds", "presets"],
+  "properties": {
+    "patch_version": { "type": "string", "minLength": 1 },
+    "grade_thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["S", "A", "B", "C"],
+      "properties": {
+        "S": { "type": "number", "minimum": 0, "maximum": 100 },
+        "A": { "type": "number", "minimum": 0, "maximum": 100 },
+        "B": { "type": "number", "minimum": 0, "maximum": 100 },
+        "C": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "preset_key",
+          "name",
+          "description",
+          "default_benchmark_mode",
+          "is_system_default",
+          "max_penalty_cap",
+          "role_weights"
+        ],
+        "properties": {
+          "preset_key": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "default_benchmark_mode": {
+            "type": "string",
+            "enum": ["RAID_RELATIVE", "GLOBAL_KUNGFU"]
+          },
+          "is_system_default": { "type": "boolean" },
+          "max_penalty_cap": { "type": "number", "minimum": 0, "maximum": 50 },
+          "role_weights": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["DPS", "HEALER", "TANK"],
+            "properties": {
+              "DPS": { "$ref": "#/$defs/dimensionList" },
+              "HEALER": { "$ref": "#/$defs/dimensionList" },
+              "TANK": { "$ref": "#/$defs/dimensionList" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimensionList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "label", "weight", "sub_metrics"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.0 },
+          "sub_metrics": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

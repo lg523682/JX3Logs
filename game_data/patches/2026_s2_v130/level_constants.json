@@ -1,0 +1,53 @@
+{
+  "patch_version": "2026_s2_v130",
+  "season_name": "2026 S2 · 130级赛季",
+  "player_level": 130,
+  "logic_fps": 16,
+  "base_gcd_frames": 24,
+  "stat_coefficients": {
+    "crit_per_pct": 1106.0,
+    "crit_effect_per_pct": 387.0,
+    "overcome_per_pct": 1106.0,
+    "strain_per_pct": 1002.0,
+    "haste_per_pct": 1278.0,
+    "defense_constant": 42000.0,
+    "base_crit_effect": 1.75,
+    "max_crit_rate": 1.0,
+    "max_crit_effect": 3.0,
+    "primary_to_attack_ratio": {
+      "STRENGTH": 0.15,
+      "AGILITY": 0.15,
+      "VITALITY": 0.0,
+      "SPIRIT": 0.18,
+      "SPUNK": 0.18
+    }
+  },
+  "boss_default_defense": {
+    "HEROIC_25": {
+      "target_level": 134,
+      "physical_defense_rate": 0.25,
+      "magical_defense_rate": 0.25,
+      "shield_constant": 42000.0
+    },
+    "NORMAL_25": {
+      "target_level": 133,
+      "physical_defense_rate": 0.20,
+      "magical_defense_rate": 0.20,
+      "shield_constant": 38000.0
+    },
+    "NORMAL_10": {
+      "target_level": 132,
+      "physical_defense_rate": 0.15,
+      "magical_defense_rate": 0.15,
+      "shield_constant": 34000.0
+    }
+  },
+  "gcd_haste_tiers": [
+    { "tier": 0, "gcd_frames": 24, "gcd_seconds": 1.5, "min_haste_rating": 0 },
+    { "tier": 1, "gcd_frames": 23, "gcd_seconds": 1.4375, "min_haste_rating": 206 },
+    { "tier": 2, "gcd_frames": 22, "gcd_seconds": 1.375, "min_haste_rating": 11524 },
+    { "tier": 3, "gcd_frames": 21, "gcd_seconds": 1.3125, "min_haste_rating": 24189 },
+    { "tier": 4, "gcd_frames": 20, "gcd_seconds": 1.25, "min_haste_rating": 38451 },
+    { "tier": 5, "gcd_frames": 19, "gcd_seconds": 1.1875, "min_haste_rating": 54665 }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "boss_id": 139382,
+  "boss_index": 2,
+  "boss_name": "田承嗣",
+  "difficulty": "HEROIC_25",
+  "alt_boss_ids": [],
+  "melee_auto_attack_skill_ids": [46430],
+  "invuln_buff_ids": [90002],
+  "penetrate_skill_ids": [46435],
+  "instant_kill_skill_ids": [46436],
+  "avoidable_skills": [
+    {
+      "skill_id": 46431,
+      "name": "重刃劈斩",
+      "severity": "HIGH",
+      "default_penalty_note": "未规避重刃劈斩面向"
+    },
+    {
+      "skill_id": 46432,
+      "name": "震地裂隙",
+      "severity": "MEDIUM",
+      "default_penalty_note": "未规避震地裂隙区域"
+    }
+  ],
+  "priority_adds": [
+    {
+      "npc_template_id": 140386,
+      "name": "天陨巨剑",
+      "melee_grace_ms": 1500,
+      "ranged_grace_ms": 800
+    },
+    {
+      "npc_template_id": 141799,
+      "name": "天陨巨剑·二段",
+      "melee_grace_ms": 1500,
+      "ranged_grace_ms": 800
+    }
+  ],
+  "interrupt_skills": [46433],
+  "dispel_debuffs": [
+    {
+      "buff_id": 46434,
+      "name": "破甲重创",
+      "must_dispel": true,
+      "forbid_dispel": false
+    }
+  ],
+  "high_pressure_skills": [46435, 46437]
+}

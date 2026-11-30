@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/level_constants.schema.json",
+  "title": "LevelConstants",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "patch_version",
+    "season_name",
+    "player_level",
+    "logic_fps",
+    "base_gcd_frames",
+    "stat_coefficients",
+    "boss_default_defense",
+    "gcd_haste_tiers"
+  ],
+  "properties": {
+    "patch_version": { "type": "string", "minLength": 1 },
+    "season_name": { "type": "string", "minLength": 1 },
+    "player_level": { "type": "integer", "minimum": 1 },
+    "logic_fps": { "type": "integer", "const": 16 },
+    "base_gcd_frames": { "type": "integer", "minimum": 16, "maximum": 32 },
+    "stat_coefficients": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crit_per_pct",
+        "crit_effect_per_pct",
+        "overcome_per_pct",
+        "strain_per_pct",
+        "haste_per_pct",
+        "defense_constant",
+        "base_crit_effect",
+        "max_crit_rate",
+        "max_crit_effect",
+        "primary_to_attack_ratio"
+      ],
+      "properties": {
+        "crit_per_pct": { "type": "number", "exclusiveMinimum": 0 },
+        "crit_effect_per_pct": { "type": "number", "exclusiveMinimum": 0 },
+        "overcome_per_pct": { "type": "number", "exclusiveMinimum": 0 },
+        "strain_per_pct": { "type": "number", "exclusiveMinimum": 0 },
+        "haste_per_pct": { "type": "number", "exclusiveMinimum": 0 },
+        "defense_constant": { "type": "number", "exclusiveMinimum": 0 },
+        "base_crit_effect": { "type": "number", "minimum": 1.0 },
+        "max_crit_rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.0 },
+        "max_crit_effect": { "type": "number", "minimum": 1.5 },
+        "primary_to_attack_ratio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["STRENGTH", "AGILITY", "VITALITY", "SPIRIT", "SPUNK"],
+          "properties": {
+            "STRENGTH": { "type": "number", "minimum": 0 },
+            "AGILITY": { "type": "number", "minimum": 0 },
+            "VITALITY": { "type": "number", "minimum": 0 },
+            "SPIRIT": { "type": "number", "minimum": 0 },
+            "SPUNK": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "boss_default_defense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["HEROIC_25", "NORMAL_25", "NORMAL_10"],
+      "properties": {
+        "HEROIC_25": { "$ref": "#/$defs/defenseProfile" },
+        "NORMAL_25": { "$ref": "#/$defs/defenseProfile" },
+        "NORMAL_10": { "$ref": "#/$defs/defenseProfile" }
+      }
+    },
+    "gcd_haste_tiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "gcd_frames", "gcd_seconds", "min_haste_rating"],
+        "properties": {
+          "tier": { "type": "integer", "minimum": 0 },
+          "gcd_frames": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "gcd_seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "min_haste_rating": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "defenseProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_level",
+        "physical_defense_rate",
+        "magical_defense_rate",
+        "shield_constant"
+      ],
+      "properties": {
+        "target_level": { "type": "integer", "minimum": 1 },
+        "physical_defense_rate": { "type": "number", "minimum": 0, "maximum": 0.9 },
+        "magical_defense_rate": { "type": "number", "minimum": 0, "maximum": 0.9 },
+        "shield_constant": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

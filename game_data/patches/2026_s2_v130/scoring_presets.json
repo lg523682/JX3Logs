@@ -1,0 +1,275 @@
+{
+  "patch_version": "2026_s2_v130",
+  "grade_thresholds": {
+    "S": 90.0,
+    "A": 80.0,
+    "B": 70.0,
+    "C": 60.0
+  },
+  "presets": [
+    {
+      "preset_key": "official_default",
+      "name": "官方均衡预设",
+      "description": "兼顾核心输出/治疗/仇恨、机制执行、协同质量与生存准备的默认标准权重",
+      "default_benchmark_mode": "RAID_RELATIVE",
+      "is_system_default": true,
+      "max_penalty_cap": 25.0,
+      "role_weights": {
+        "DPS": [
+          {
+            "key": "output_contribution",
+            "label": "核心输出与阵容贡献",
+            "weight": 0.45,
+            "sub_metrics": ["rdps_score", "omdps_score"]
+          },
+          {
+            "key": "mechanics_execution",
+            "label": "机制执行与犯错控制",
+            "weight": 0.25,
+            "sub_metrics": ["avoidable_damage", "priority_add_response", "interrupt_contribution"]
+          },
+          {
+            "key": "synergy_and_rotation",
+            "label": "爆发协同与手法质量",
+            "weight": 0.20,
+            "sub_metrics": ["burst_alignment", "gcd_idle_rate", "core_dot_uptime"]
+          },
+          {
+            "key": "survival_and_prep",
+            "label": "生存与战前准备",
+            "weight": 0.10,
+            "sub_metrics": ["non_sacrifice_uptime", "consumable_and_formation_audit"]
+          }
+        ],
+        "HEALER": [
+          {
+            "key": "critical_healing",
+            "label": "关键治疗质量",
+            "weight": 0.35,
+            "sub_metrics": ["lifesaving_heal", "burst_phase_heal_share", "tank_and_target_heal"]
+          },
+          {
+            "key": "effective_healing_efficiency",
+            "label": "有效治疗与溢出效率",
+            "weight": 0.20,
+            "sub_metrics": ["effective_hps_with_shield", "overheal_control"]
+          },
+          {
+            "key": "mitigation_and_raid_buffs",
+            "label": "减伤与团队增益贡献",
+            "weight": 0.25,
+            "sub_metrics": ["mitigated_damage", "lifesaving_mitigation", "healer_rdps_omdps"]
+          },
+          {
+            "key": "dispel_mechanics_survival",
+            "label": "驱散、机制与生存",
+            "weight": 0.20,
+            "sub_metrics": ["dispel_response", "avoidable_damage", "survival_rate"]
+          }
+        ],
+        "TANK": [
+          {
+            "key": "raid_buffs_and_marginal",
+            "label": "团队增益与边际贡献",
+            "weight": 0.35,
+            "sub_metrics": ["tank_rdps_omdps", "core_buff_debuff_uptime", "burst_alignment"]
+          },
+          {
+            "key": "threat_and_mechanics",
+            "label": "仇恨控制与机制执行",
+            "weight": 0.30,
+            "sub_metrics": ["zero_ot_stability", "taunt_chain_coverage", "interrupt_and_swap"]
+          },
+          {
+            "key": "survival_and_smoothness",
+            "label": "生存与承伤平滑度",
+            "weight": 0.25,
+            "sub_metrics": ["dtps_spike_cv", "mitigation_uptime", "lifesaving_mitigation"]
+          },
+          {
+            "key": "mechanics_and_prep",
+            "label": "犯错控制与战前准备",
+            "weight": 0.10,
+            "sub_metrics": ["avoidable_damage", "formation_uptime", "consumable_audit"]
+          }
+        ]
+      }
+    },
+    {
+      "preset_key": "progression_survival",
+      "name": "开荒保命预设",
+      "description": "面向开荒阶段，提高机制规避、存活率、关键治疗、减伤与仇恨稳定权重",
+      "default_benchmark_mode": "RAID_RELATIVE",
+      "is_system_default": false,
+      "max_penalty_cap": 30.0,
+      "role_weights": {
+        "DPS": [
+          {
+            "key": "output_contribution",
+            "label": "核心输出与阵容贡献",
+            "weight": 0.30,
+            "sub_metrics": ["rdps_score", "omdps_score"]
+          },
+          {
+            "key": "mechanics_execution",
+            "label": "机制执行与犯错控制",
+            "weight": 0.35,
+            "sub_metrics": ["avoidable_damage", "priority_add_response", "interrupt_contribution"]
+          },
+          {
+            "key": "synergy_and_rotation",
+            "label": "爆发协同与手法质量",
+            "weight": 0.15,
+            "sub_metrics": ["burst_alignment", "gcd_idle_rate", "core_dot_uptime"]
+          },
+          {
+            "key": "survival_and_prep",
+            "label": "生存与战前准备",
+            "weight": 0.20,
+            "sub_metrics": ["non_sacrifice_uptime", "consumable_and_formation_audit"]
+          }
+        ],
+        "HEALER": [
+          {
+            "key": "critical_healing",
+            "label": "关键治疗质量",
+            "weight": 0.40,
+            "sub_metrics": ["lifesaving_heal", "burst_phase_heal_share", "tank_and_target_heal"]
+          },
+          {
+            "key": "effective_healing_efficiency",
+            "label": "有效治疗与溢出效率",
+            "weight": 0.15,
+            "sub_metrics": ["effective_hps_with_shield", "overheal_control"]
+          },
+          {
+            "key": "mitigation_and_raid_buffs",
+            "label": "减伤与团队增益贡献",
+            "weight": 0.25,
+            "sub_metrics": ["mitigated_damage", "lifesaving_mitigation", "healer_rdps_omdps"]
+          },
+          {
+            "key": "dispel_mechanics_survival",
+            "label": "驱散、机制与生存",
+            "weight": 0.20,
+            "sub_metrics": ["dispel_response", "avoidable_damage", "survival_rate"]
+          }
+        ],
+        "TANK": [
+          {
+            "key": "raid_buffs_and_marginal",
+            "label": "团队增益与边际贡献",
+            "weight": 0.20,
+            "sub_metrics": ["tank_rdps_omdps", "core_buff_debuff_uptime", "burst_alignment"]
+          },
+          {
+            "key": "threat_and_mechanics",
+            "label": "仇恨控制与机制执行",
+            "weight": 0.35,
+            "sub_metrics": ["zero_ot_stability", "taunt_chain_coverage", "interrupt_and_swap"]
+          },
+          {
+            "key": "survival_and_smoothness",
+            "label": "生存与承伤平滑度",
+            "weight": 0.35,
+            "sub_metrics": ["dtps_spike_cv", "mitigation_uptime", "lifesaving_mitigation"]
+          },
+          {
+            "key": "mechanics_and_prep",
+            "label": "犯错控制与战前准备",
+            "weight": 0.10,
+            "sub_metrics": ["avoidable_damage", "formation_uptime", "consumable_audit"]
+          }
+        ]
+      }
+    },
+    {
+      "preset_key": "speedrun_farm",
+      "name": "竞速伐木预设",
+      "description": "面向熟练团伐木与冲分，提高 rDPS/omDPS、爆发对齐与团队增益覆盖权重",
+      "default_benchmark_mode": "GLOBAL_KUNGFU",
+      "is_system_default": false,
+      "max_penalty_cap": 20.0,
+      "role_weights": {
+        "DPS": [
+          {
+            "key": "output_contribution",
+            "label": "核心输出与阵容贡献",
+            "weight": 0.55,
+            "sub_metrics": ["rdps_score", "omdps_score"]
+          },
+          {
+            "key": "mechanics_execution",
+            "label": "机制执行与犯错控制",
+            "weight": 0.15,
+            "sub_metrics": ["avoidable_damage", "priority_add_response", "interrupt_contribution"]
+          },
+          {
+            "key": "synergy_and_rotation",
+            "label": "爆发协同与手法质量",
+            "weight": 0.25,
+            "sub_metrics": ["burst_alignment", "gcd_idle_rate", "core_dot_uptime"]
+          },
+          {
+            "key": "survival_and_prep",
+            "label": "生存与战前准备",
+            "weight": 0.05,
+            "sub_metrics": ["non_sacrifice_uptime", "consumable_and_formation_audit"]
+          }
+        ],
+        "HEALER": [
+          {
+            "key": "critical_healing",
+            "label": "关键治疗质量",
+            "weight": 0.25,
+            "sub_metrics": ["lifesaving_heal", "burst_phase_heal_share", "tank_and_target_heal"]
+          },
+          {
+            "key": "effective_healing_efficiency",
+            "label": "有效治疗与溢出效率",
+            "weight": 0.25,
+            "sub_metrics": ["effective_hps_with_shield", "overheal_control"]
+          },
+          {
+            "key": "mitigation_and_raid_buffs",
+            "label": "减伤与团队增益贡献",
+            "weight": 0.35,
+            "sub_metrics": ["mitigated_damage", "lifesaving_mitigation", "healer_rdps_omdps"]
+          },
+          {
+            "key": "dispel_mechanics_survival",
+            "label": "驱散、机制与生存",
+            "weight": 0.15,
+            "sub_metrics": ["dispel_response", "avoidable_damage", "survival_rate"]
+          }
+        ],
+        "TANK": [
+          {
+            "key": "raid_buffs_and_marginal",
+            "label": "团队增益与边际贡献",
+            "weight": 0.45,
+            "sub_metrics": ["tank_rdps_omdps", "core_buff_debuff_uptime", "burst_alignment"]
+          },
+          {
+            "key": "threat_and_mechanics",
+            "label": "仇恨控制与机制执行",
+            "weight": 0.25,
+            "sub_metrics": ["zero_ot_stability", "taunt_chain_coverage", "interrupt_and_swap"]
+          },
+          {
+            "key": "survival_and_smoothness",
+            "label": "生存与承伤平滑度",
+            "weight": 0.20,
+            "sub_metrics": ["dtps_spike_cv", "mitigation_uptime", "lifesaving_mitigation"]
+          },
+          {
+            "key": "mechanics_and_prep",
+            "label": "犯错控制与战前准备",
+            "weight": 0.10,
+            "sub_metrics": ["avoidable_damage", "formation_uptime", "consumable_audit"]
+          }
+        ]
+      }
+    }
+  ]
+}

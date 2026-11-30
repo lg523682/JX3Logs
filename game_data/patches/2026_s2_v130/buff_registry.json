@@ -1,0 +1,664 @@
+{
+  "patch_version": "2026_s2_v130",
+  "buffs": [
+    {
+      "buff_id": 23543,
+      "name": "庄周梦",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "zhuangzhoumeng",
+      "effects": [
+        {
+          "stat": "TARGET_DEFENSE_IGNORE_PCT",
+          "value_type": "DYNAMIC_BY_LEVEL",
+          "value": 0.12,
+          "value_formula": "dynamic_by_level"
+        }
+      ]
+    },
+    {
+      "buff_id": 29294,
+      "name": "秋肃",
+      "category": "TARGET_VULNERABILITY",
+      "scope": "TARGET_DEBUFF",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "qiusu_vuln",
+      "effects": [
+        {
+          "stat": "TARGET_DMG_TAKEN_PCT",
+          "value_type": "FIXED",
+          "value": 0.06
+        }
+      ]
+    },
+    {
+      "buff_id": 6214,
+      "name": "禅语",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "chanyu",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.04
+        }
+      ]
+    },
+    {
+      "buff_id": 8504,
+      "name": "振奋",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "zhenfen",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "buff_id": 20938,
+      "name": "左旋右转",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "zuoxuan_strain",
+      "effects": [
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.04
+        }
+      ]
+    },
+    {
+      "buff_id": 29826,
+      "name": "左旋右转·无双",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "zuoxuan_strain",
+      "effects": [
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.04
+        }
+      ]
+    },
+    {
+      "buff_id": 33210,
+      "name": "寒啸千军",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "hanxiao",
+      "effects": [
+        {
+          "stat": "OVERCOME_PCT",
+          "value_type": "FIXED",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "buff_id": 24742,
+      "name": "仙王蛊鼎",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": true,
+      "max_stacks": 1,
+      "conflict_group": "xianwang_ding",
+      "effects": [
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.08
+        },
+        {
+          "stat": "INDEPENDENT_DMG_PCT",
+          "value_type": "FIXED",
+          "value": 0.04
+        }
+      ]
+    },
+    {
+      "buff_id": 29827,
+      "name": "仙王蛊鼎·增伤",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": true,
+      "max_stacks": 1,
+      "conflict_group": "xianwang_ding",
+      "effects": [
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "buff_id": 23107,
+      "name": "号令三军",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": true,
+      "max_stacks": 1,
+      "conflict_group": "haoling_sanjun",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.12
+        },
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.06
+        }
+      ]
+    },
+    {
+      "buff_id": 10175,
+      "name": "号令三军·三鼓",
+      "category": "RAID_DAMAGE_BUFF",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": true,
+      "max_stacks": 1,
+      "conflict_group": "haoling_sanjun",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.16
+        },
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "buff_id": 17879,
+      "name": "立地成佛",
+      "category": "TARGET_VULNERABILITY",
+      "scope": "TARGET_DEBUFF",
+      "stack_rule": "STACK",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 5,
+      "conflict_group": "lidi_chengfo",
+      "effects": [
+        {
+          "stat": "TARGET_DEFENSE_IGNORE_PCT",
+          "value_type": "PER_STACK",
+          "value": 0.03
+        }
+      ]
+    },
+    {
+      "buff_id": 375,
+      "name": "破苍穹",
+      "category": "PARTY_DAMAGE_BUFF",
+      "scope": "PARTY",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "pocangqiong",
+      "effects": [
+        {
+          "stat": "CRIT_RATE",
+          "value_type": "FIXED",
+          "value": 0.05
+        },
+        {
+          "stat": "CRIT_EFFECT",
+          "value_type": "FIXED",
+          "value": 0.10
+        }
+      ]
+    },
+    {
+      "buff_id": 920,
+      "name": "天鼓雷音五阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        },
+        {
+          "stat": "OVERCOME_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "buff_id": 9492,
+      "name": "万籁金弦阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "CRIT_RATE",
+          "value_type": "FIXED",
+          "value": 0.05
+        },
+        {
+          "stat": "CRIT_EFFECT",
+          "value_type": "FIXED",
+          "value": 0.10
+        }
+      ]
+    },
+    {
+      "buff_id": 14093,
+      "name": "墟海引归阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        },
+        {
+          "stat": "STRAIN_PCT",
+          "value_type": "FIXED",
+          "value": 0.04
+        }
+      ]
+    },
+    {
+      "buff_id": 14092,
+      "name": "墟海引归阵·主阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "ATTACK_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "buff_id": 24581,
+      "name": "横云破锋阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "OVERCOME_PCT",
+          "value_type": "FIXED",
+          "value": 0.06
+        },
+        {
+          "stat": "CRIT_RATE",
+          "value_type": "FIXED",
+          "value": 0.03
+        }
+      ]
+    },
+    {
+      "buff_id": 24582,
+      "name": "横云破锋阵·主阵",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "OVERCOME_PCT",
+          "value_type": "FIXED",
+          "value": 0.06
+        }
+      ]
+    },
+    {
+      "buff_id": 27238,
+      "name": "苍梧引灵阵五重",
+      "category": "FORMATION",
+      "scope": "PARTY",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "conflict_group": "party_formation",
+      "effects": [
+        {
+          "stat": "INDEPENDENT_DMG_PCT",
+          "value_type": "FIXED",
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "buff_id": 20398,
+      "name": "龙葵",
+      "category": "SHIELD",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "SHIELD",
+      "mitigation_ratio": null,
+      "causes_heal_absorb": true,
+      "effects": [
+        {
+          "stat": "SHIELD_ABSORB",
+          "value_type": "DYNAMIC_BY_LEVEL",
+          "value": 1.0,
+          "value_formula": "shield_by_caster_max_hp"
+        }
+      ]
+    },
+    {
+      "buff_id": 122,
+      "name": "春泥护花",
+      "category": "MITIGATION",
+      "scope": "SINGLE",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 5,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.45,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.45
+        }
+      ]
+    },
+    {
+      "buff_id": 9544,
+      "name": "笑傲光阴",
+      "category": "MITIGATION",
+      "scope": "RAID",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.40,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.40
+        }
+      ]
+    },
+    {
+      "buff_id": 684,
+      "name": "风袖低昂",
+      "category": "MITIGATION",
+      "scope": "SINGLE",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.40,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.40
+        }
+      ]
+    },
+    {
+      "buff_id": 3447,
+      "name": "玄水蛊",
+      "category": "MITIGATION",
+      "scope": "SINGLE",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.40,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.40
+        }
+      ]
+    },
+    {
+      "buff_id": 14637,
+      "name": "玄水蛊·强化",
+      "category": "MITIGATION",
+      "scope": "SINGLE",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.40,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.40
+        }
+      ]
+    },
+    {
+      "buff_id": 367,
+      "name": "守如山",
+      "category": "MITIGATION",
+      "scope": "SELF",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.80,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.80
+        }
+      ]
+    },
+    {
+      "buff_id": 244,
+      "name": "骑御",
+      "category": "MITIGATION",
+      "scope": "SELF",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.30,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.30
+        }
+      ]
+    },
+    {
+      "buff_id": 2315,
+      "name": "女娲补天",
+      "category": "MITIGATION",
+      "scope": "SELF",
+      "stack_rule": "MAX_ONLY",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "mitigation_channel": "NORMAL_MITIGATION",
+      "mitigation_ratio": 0.50,
+      "effects": [
+        {
+          "stat": "MITIGATION_PCT",
+          "value_type": "FIXED",
+          "value": 0.50
+        }
+      ]
+    },
+    {
+      "buff_id": 23024,
+      "name": "凤凰蛊",
+      "category": "BATTLE_REZ",
+      "scope": "SINGLE",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "effects": [
+        {
+          "stat": "BATTLE_REZ_READY",
+          "value_type": "FIXED",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "buff_id": 2313,
+      "name": "凤凰蛊·复苏",
+      "category": "BATTLE_REZ",
+      "scope": "SINGLE",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "effects": [
+        {
+          "stat": "BATTLE_REZ_READY",
+          "value_type": "FIXED",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "buff_id": 9298,
+      "name": "杯水留影",
+      "category": "BATTLE_REZ",
+      "scope": "SINGLE",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "effects": [
+        {
+          "stat": "BATTLE_REZ_READY",
+          "value_type": "FIXED",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "buff_id": 9299,
+      "name": "杯水留影·起效",
+      "category": "BATTLE_REZ",
+      "scope": "SINGLE",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "effects": [
+        {
+          "stat": "BATTLE_REZ_READY",
+          "value_type": "FIXED",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "buff_id": 10051,
+      "name": "杯水留影·增益",
+      "category": "BATTLE_REZ",
+      "scope": "SINGLE",
+      "stack_rule": "EXCLUSIVE",
+      "snapshot_type": "DYNAMIC",
+      "is_burst_window": false,
+      "max_stacks": 1,
+      "effects": [
+        {
+          "stat": "BATTLE_REZ_READY",
+          "value_type": "FIXED",
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

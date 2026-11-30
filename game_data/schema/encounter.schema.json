@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jx3logs.local/schema/encounter.schema.json",
+  "title": "EncounterConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boss_id",
+    "boss_index",
+    "boss_name",
+    "difficulty",
+    "alt_boss_ids",
+    "melee_auto_attack_skill_ids",
+    "invuln_buff_ids",
+    "penetrate_skill_ids",
+    "instant_kill_skill_ids",
+    "avoidable_skills",
+    "priority_adds",
+    "interrupt_skills",
+    "dispel_debuffs",
+    "high_pressure_skills"
+  ],
+  "properties": {
+    "boss_id": { "type": "integer", "minimum": 1 },
+    "boss_index": { "type": "integer", "minimum": 1 },
+    "boss_name": { "type": "string", "minLength": 1 },
+    "difficulty": { "type": "string", "enum": ["HEROIC_25", "NORMAL_25", "NORMAL_10"] },
+    "alt_boss_ids": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "melee_auto_attack_skill_ids": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "invuln_buff_ids": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "penetrate_skill_ids": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "instant_kill_skill_ids": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "avoidable_skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill_id", "name", "severity", "default_penalty_note"],
+        "properties": {
+          "skill_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "FATAL"] },
+          "default_penalty_note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "priority_adds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["npc_template_id", "name", "melee_grace_ms", "ranged_grace_ms"],
+        "properties": {
+          "npc_template_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "melee_grace_ms": { "type": "integer", "minimum": 0 },
+          "ranged_grace_ms": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "interrupt_skills": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "dispel_debuffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["buff_id", "name", "must_dispel", "forbid_dispel"],
+        "properties": {
+          "buff_id": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "must_dispel": { "type": "boolean" },
+          "forbid_dispel": { "type": "boolean" }
+        }
+      }
+    },
+    "high_pressure_skills": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    }
+  }
+}
