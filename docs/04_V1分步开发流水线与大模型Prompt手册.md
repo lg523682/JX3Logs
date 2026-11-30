@@ -1,7 +1,7 @@
 # 04 · V1.0 分步开发流水线与严格大模型 Prompt 手册
 
 > **使用说明**：  
-> 本手册将 V1.0 完整开发拆解为 **12 个严格有序的原子步骤（Step 01 ~ Step 12）**。  
+> 本手册将 V1.0 从第一行代码到公网生产上线拆解为 **14 个严格有序、0 断点的原子步骤（Step 01 ~ Step 14）**。  
 > 每次让大模型（Antigravity / Claude / GPT / Gemini）执行某一步时：
 > 1. 先加载【附录 A：全局 AI 协作约束规则（`AGENTS.md`）】；
 > 2. 复制对应 Step 的 **【严格执行 Prompt】** 发给大模型；
@@ -9,22 +9,24 @@
 
 ---
 
-## 开发总览路线图（12 Steps）
+## 开发到上线总览路线图（14 Steps）
 
 | Step | 阶段目标 | 核心产出 | 依赖 |
 | :---: | :--- | :--- | :---: |
-| **Step 01** | Monorepo 骨架 + Docker 基础设施 + 合规基线 | `docker-compose.yml`、FastAPI/React 脚手架、Ruff/Mypy/Vitest 配置、`LegalDisclaimer` | 无 |
-| **Step 02** | 版本化游戏元数据 Schema + 合成 JCL 生成器 | `game_data/patches/2026_s2_v130/*.json` + Schema 校验器 + 高保真合成 JCL 生成工具 | Step 01 |
-| **Step 03** | JCL 流式解析器 + 首领序号/拉脱识别 + 召唤物合并 | `core/parser/`（Polars 列式输出 + Parquet 快照写入） | Step 02 |
+| **Step 01** | Monorepo 骨架 + Docker 基础设施 + 合规基线 + `AGENTS.md` | `docker-compose.yml`、FastAPI/React 脚手架、Ruff/Mypy/Vitest、`AGENTS.md` | 无 |
+| **Step 02** | 版本化游戏元数据 Schema（英雄洛阳之战实测基线）+ 合成 JCL 生成器 | `game_data/patches/2026_s2_v130/*.json` + Schema 校验器 + 合成 JCL 工具 | Step 01 |
+| **Step 03** | 双格式流式解析器（`.jcl` + JX3BOX `.csv`）、多文件拼装、阵眼小队聚类与 Parquet | `core/parser/`（Polars 列式输出 + Parquet 快照写入） | Step 02 |
 | **Step 04** | Numba 反事实重演内核（`n/p/r/im/omDPS`）+ 5 大数学门禁 | `core/engine/` + `tests/test_math_invariants.py` | Step 03 |
-| **Step 05** | 死亡复盘 + 治疗分析 + 减伤分析 + 增益分析四大核心模块 | `analyzers/{death,healing,mitigation,buffs}.py` + 单测 | Step 04 |
-| **Step 06** | 团长工具箱（机制/犯错/转火/打断驱散）+ 个人循环 + 坦克专项 | `analyzers/{mechanics,rotation,tank,summary}.py` + 单测 | Step 05 |
-| **Step 07** | T / 治疗 / DPS 分职责加权打分引擎 + 预设管理 | `analyzers/scoring.py` + 团内/全站双基准 + 单测 | Step 06 |
-| **Step 08** | 数据库模型、Alembic 迁移、ARQ 异步与冷清理、服务端脱敏/限流 | `models/`、`workers/{parse,cleanup}_worker.py`、`services/` | Step 07 |
-| **Step 09** | 分 Boss 进度、尝试历史、角色主页/配装、分心法分位、Parse 与对比 API | `api/v1/{reports,progression,fights,scoring,characters,stats,compare,rankings}.py` | Step 08 |
-| **Step 10** | React 前端核心：Gzip 预压缩上传、分 Boss 进度与尝试历史、核心 5 大复盘 Tab | `UploadPage`、`ProgressionPage`、`FightReportPage`（Tab 1~5） | Step 09 |
-| **Step 11** | React 前端高阶：换人模拟、评分雷达图、机制/循环/T、战报、仿 FFLogs 角色主页/配装/分心法对比与排行 | Tab 6~8、`CharacterProfilePage`、`ClassStatsPage`、`ComparePage`、`RankingsPage` | Step 10 |
-| **Step 12** | 100MB 百万事件压测、端到端回归、IP 合规审计与部署文档 | 压测报告、CI 流水线、生产 `docker-compose.prod.yml` | Step 11 |
+| **Step 05** | 死亡（缺血量积分）、治疗（溢出/化解/欠疗/救命）、减伤与增益四大核心模块 | `analyzers/{hp_reconstruct,death,healing,mitigation,buffs}.py` + 单测 | Step 04 |
+| **Step 06** | 团长工具箱（机制/犯错/转火/打断驱散/战报）+ 个人循环 + 坦克专项 | `analyzers/{mechanics,rotation,tank,summary}.py` + 单测 | Step 05 |
+| **Step 07** | T / 治疗 / DPS 分职责个人贡献加权打分引擎 + 预设管理 | `analyzers/scoring.py` + 团内/全站双基准 + 单测 | Step 06 |
+| **Step 08** | 数据库模型、Alembic、轻量 JWT 鉴权、压缩炸弹防护、同场指纹去重、ARQ 与冷清理 | `models/`、`workers/{parse,cleanup}_worker.py`、`services/{auth,anonymize,dedup,storage,rate_limit}.py` | Step 07 |
+| **Step 09** | 全量 FastAPI 接口（含鉴权、批量拼装上传、进度/尝试历史、角色主页/配装、分心法分位、对比/排行与账单公示） | `api/v1/{auth,site_meta,reports,progression,fights,scoring,characters,stats,compare,rankings}.py` | Step 08 |
+| **Step 10** | **前端 UI/UX 设计定稿与 Design Tokens 冻结（不仿照 FFLogs 排版）** | `docs/07_前端UI与交互设计规范.md`、`frontend/src/styles/tokens.css`、移动端响应式规范 | Step 09 |
+| **Step 11** | React 前端核心：批量 Gzip 预压缩上传、登录/游客、分 Boss 进度与尝试历史、核心 5 大复盘 Tab | `UploadPage`、`ProgressionPage`、`FightReportPage`（Tab 1/3/4/5/6）与 `<GameIcon />` | Step 10 |
+| **Step 12** | React 前端高阶：换人模拟、评分雷达图、机制/循环/T、战报、角色主页/配装、分心法对比、对比与排行 + **Playwright E2E 冒烟** | Tab 2/7/8、`CharacterProfilePage`、`ClassStatsPage`、`ComparePage`、`RankingsPage` + `e2e/` | Step 11 |
+| **Step 13** | 100 万行性能压测 + **真实「英雄洛阳之战」5 首领对账** + 合规与中文文档命名审计 | `benchmark_1m_events.py`、`verify_real_luoyang.py`、`scripts/compliance_audit.py` | Step 12 |
+| **Step 14** | 生产容器化、Nginx/Caddy 反向代理（HTTPS + SSE）、备份监控、CI 流水线、站长运维 CLI 与上线指南 | `Dockerfile`、`docker-compose.prod.yml`、`nginx/Caddyfile`、`.github/workflows/ci.yml`、`cli/admin.py`、`docs/06_生产部署与运维指南.md` | Step 13 |
 
 ---
 
@@ -37,6 +39,7 @@
 
 必须完成的产出：
 1. 根目录创建：
+   - AGENTS.md：直接按本手册附录 A 落盘仓库根目录全局 AI 编码规范；
    - docker-compose.yml：包含 PostgreSQL 16、Redis 7、MinIO（带默认测试桶 jx3logs-local）及健康检查。
    - .env.example 与 .gitignore（严格忽略真实 .jcl 日志、.parquet、本地静态图标挂载目录、.env、__pycache__、node_modules）。
 2. backend/ 目录（使用 uv / pyproject.toml 管理 Python 3.12）：
@@ -44,7 +47,7 @@
    - app/main.py（含 /health 接口、全局 AppError 异常处理器、CORS 配置）、app/config.py（含上传公平防刷限额配置，不设付费墙）、app/services/rate_limit.py（Redis 公平防刷限流占位）。
    - pyproject.toml 中严格配置 ruff（line-length=100）与 mypy（strict=true）。
 3. frontend/ 目录（Vite + React 19 + TypeScript + Tailwind CSS）：
-   - 依赖声明：react-router-dom, @tanstack/react-query, zustand, echarts, lucide-react, html-to-image, axios, vitest。
+   - 依赖声明：react-router-dom, @tanstack/react-query, zustand, echarts, lucide-react, html-to-image, qrcode, axios, vitest。
    - tsconfig.json 启用 strict=true 与 noUncheckedIndexedAccess=true。
    - 配置 VITE_ICON_SOURCE=jx3_assets（支持一键切换 builtin_svg）与 VITE_ICON_CDN_TEMPLATE 环境变量。
    - 创建轻量解耦的基础布局骨架 <AppShell />（UI 视觉主题与最终排版暂定，通过 CSS Variables 预留主题 Token，不仿照 FFLogs 排版）、低调“支持小站”弹窗/页面占位（注明纯自愿补贴服务器、不绑定功能权限）与全局必选组件 <LegalDisclaimer />（清晰声明本站为非营利玩家免费小站，相关游戏图标与名称著作权归金山软件/西山居所有，附 24 小时联系即删邮箱）。
@@ -111,8 +114,8 @@ cd backend && uv run ruff check . && uv run mypy app && uv run pytest tests/test
 2. fight_splitter.py：
    - 支持单文件多场切分，也支持多文件批量上传按时间与 25 人团员指纹拼装为同一次全通副本进度（老1~老5）；
    - 过滤非首领小怪与配置表助战 NPC（如李复、玄天剑符）；
-   - 结合 raid_registry.json 映射 raid_id、boss_index（老1~老5）、boss_id、是否击杀、最低剩余血量%、最深到达阶段；
-   - 按配置自动标记无效拉脱场次（is_reset_wipe），并为有效尝试连续编号 pull_number；
+   - 结合 raid_registry.json 映射 raid_id、boss_index（老1~老5）、boss_id、pull_outcome（KILL / WIPE / RESET_WIPE）、最低剩余血量%、最深到达阶段；
+   - **严禁丢弃任何灭团或误开拉脱波次**：全部保留生成 Parquet，并精准提取每把的先手开怪者（first_puller_id，结合 Event 18 仇恨消息与首帧进战/伤害），标记 is_reset_wipe 并连续编号 pull_number；
    - 识别 Boss 无敌期区间，输出 active_duration_ms。
 3. entity_resolver.py：
    - 利用原生 owner_id 建立召唤物到主人的映射（Unit -> Owner），将宠物/影子/机关事件归并至 source_id，保留 raw_source_id；
@@ -225,9 +228,11 @@ cd backend && uv run ruff check . && uv run mypy app && uv run pytest tests/test
 3. tank.py（坦克专项）：
    - 监测 Boss 普攻目标切换，识别非换 T 窗口内的 OT 失控事件（含持续时长、受害者、承伤）及主副 T 强仇衔接链；
    - 主 T 按秒 DTPS 曲线、P95/P99 峰值、承伤变异系数 CV（Spike Index）与 Top 尖刺承伤瞬间（关联当时减伤状态）。
-4. summary.py（一键文字战报汇总器）：
-   - 将全团 DPS/rDPS/外边际优化建议、首死原因、关键治疗/减伤之星、犯错 Top3 汇总为适配 QQ/YY/KOOK 复制的中性简明战报（同时支持匿名模式输出）。
-5. 编写 tests/test_advanced_analyzers.py 覆盖全部 4 个模块。
+4. summary.py & raid_report.py（灭团/拉脱归因 + 分 Boss 汇总 + 整本总体战报）：
+   - 实现灭团/拉脱波次主因自动诊断（误开提前开怪拉脱含先手触发者、减员连锁首死灭团、关键机制失误灭团、DPS 不足狂暴）；
+   - 实现**分 Boss 跨波次汇总器**（含所有击杀/灭团/拉脱波次，支持口径切换：输出/治疗均值按有效时长加权，犯错/首死/误开拉脱全波次累计）；
+   - 实现**整本总体战斗报告生成器**：产出副本通关总览与耗时拆解、整本「团队贡献大（T/奶/DPS MVP）」总榜、整本「失误多与拉脱归因」总榜（含全部灭团/拉脱波次）、老 1~老 N 一言卡片及适配 QQ/YY/KOOK 复制的中性简明整本/单场文字战报（同步支持匿名模式）。
+5. 编写 tests/test_advanced_analyzers.py 覆盖全部模块（特别验证拉脱波次介入失误累计且不扭曲时长加权 DPS 均值）。
 ```
 - **【强制验收命令】**：
 ```powershell
@@ -262,36 +267,41 @@ cd backend && uv run ruff check . && uv run mypy app && uv run pytest tests/test
 
 ---
 
-## Step 08 · PostgreSQL 模型、Alembic 迁移、ARQ 异步解析与真·服务端脱敏
+## Step 08 · PostgreSQL 模型、轻量鉴权、上传安全去重、ARQ 异步与真·服务端脱敏
 
 - **前置依赖**：Step 07 全部通过。
 - **【严格执行 Prompt】**：
 ```text
-请严格依据 docs/01_产品与技术架构开发总纲.md 第 5.3 节与 docs/03_工程开发规范与合规门禁.md 第 4~5 节，执行【Step 08：持久化层、异步任务队列与安全脱敏服务】。
+请严格依据 docs/01_产品与技术架构开发总纲.md 第 5.3 节与 docs/03_工程开发规范与合规门禁.md 第 2.4、4、5 节，执行【Step 08：持久化层、轻量账号鉴权、防炸弹与去重、异步队列及安全脱敏服务】。
 
 必须完成的产出：
 1. backend/app/models/（SQLAlchemy 2.0 Async ORM + Pydantic v2 Schemas）：
-   - 完整建表：users, character_profiles（区服+角色名、全明星积分、中位分位、Opt-out 退榜标记）, character_gear_profiles（个人导入/快照配装、面板属性 JSON、奇穴方案）, raid_campaigns, reports, fights（含 raid_id, boss_index, pull_number, campaign_pull_number, is_reset_wipe, max_phase_reached）, fight_participants（含全部 5 维 DPS、治疗/减伤/手法/犯错指标、Parse 分位及 weighted_score/score_grade/score_breakdown）, scoring_presets, death_records, mechanic_events, tank_ot_events, parse_buckets。
-   - 生成首版 Alembic 迁移脚本并附完整索引。
+   - 完整建表：users（含密码哈希、角色权限 USER/ADMIN）, character_profiles（区服+角色名、全明星积分、中位分位、Opt-out 退榜标记、claim_user_id）, character_gear_profiles（个人导入/快照配装、面板属性 JSON、奇穴方案）, raid_campaigns, reports（含 share_short_code 唯一短链码、anon_share_token、raid_summary_cache 整本总体总结缓存 JSONB）, fights（含 raid_id, boss_index, pull_number, campaign_pull_number, pull_outcome KILL/WIPE/RESET_WIPE, is_reset_wipe, first_puller_name, wipe_root_cause, max_phase_reached, fight_fingerprint 战斗去重指纹）, fight_participants（含全部 5 维 DPS、治疗/减伤/手法/犯错指标、Parse 分位及 weighted_score/score_grade/score_breakdown）, scoring_presets, death_records, mechanic_events, tank_ot_events, parse_buckets, site_support_meta（动态服务器账单与支持小站鸣谢墙配置）。
+   - 生成首版 Alembic 迁移脚本并附完整索引（含 fight_fingerprint 索引）。
 2. backend/app/services/：
-   - storage.py：统一对象存储抽象（支持 MinIO/S3 与本地磁盘回退），读写原始压缩日志与 Parquet 快照，并支持按 TTL 自动删除过期文件。
+   - auth.py：轻量注册/登录/JWT 鉴权服务（Argon2/bcrypt 密码哈希 + Access/Refresh Token），明确游客可浏览与匿名上传，写敏感操作（修改个人配装、管理个人自定义评分预设、删除自己报告、发起退榜申请）强制校验登录态与资源归属（防越权）。
+   - storage.py：统一对象存储抽象（支持 MinIO/S3 与本地磁盘回退），读写原始压缩日志与 Parquet 快照，内置**流式解压字节上限防护（默认 500MB 熔断，防 Gzip 压缩炸弹）**与 TTL 清理接口。
+   - dedup.py：计算确定性战斗指纹 fight_fingerprint = sha256(boss_id + round(start_ts, 30s) + sorted_25_player_ids)，防止同团多人重复上传同一场战斗污染 Parse 桶与击杀次数。
    - anonymize.py：确定性服务端脱敏器（同报告跨场次将角色名稳定映射为 心法#序号，剥离服务器/帮会/原始 ID，清洗战报与死亡流水中的所有真实角色名）。
    - rate_limit.py：基于 Redis 的温和防刷限流器（保护小站服务器不被恶意刷爆，绝不做付费解锁分级）。
 3. backend/app/workers/：
-   - parse_worker.py（ARQ Worker）：串联 Step 03~07 完整管道（若角色已导入配装则优先用于反事实乘区与循环校验），增量更新分首领进度、角色档案（Best/Median % 与全明星积分）与 Parse 桶；每个阶段推送 SSE 进度，异常置 FAILED。
+   - parse_worker.py（ARQ Worker）：串联 Step 03~07 完整管道（保留全部击杀/灭团/拉脱波次，若角色已导入配装则优先用于反事实乘区与循环校验），自动生成整本总体战报（raid_summary_cache）与分 Boss 汇总；接入 dedup 判定防重复入 Parse 桶（Parse 仅收录有效 KILL 波次），增量更新分首领进度、角色档案（Best/Median % 与全明星积分）与 Parse 桶；每个阶段推送 SSE 进度，异常置 FAILED。
    - cleanup_worker.py（ARQ 定时冷清理任务）：执行三级存储降本策略——自动清理已解析超过 24 小时的原始 .jcl.gz，清理超过 30 天的 Parquet 逐帧快照，永久保留 PostgreSQL 结构化摘要。
-4. 编写强制安全门禁 tests/test_anonymize_and_ratelimit.py：
+4. 编写强制安全与去重门禁 tests/test_security_and_dedup.py：
    - 断言匿名化后的所有嵌套响应 JSON 文本中完全不存在任何原始玩家名子串；
-   - 断言触发防刷限流阈值时返回规范 429 错误且正常请求放行。
+   - 断言未登录或非资源拥有者尝试修改他人配装/预设/退榜状态时返回 401/403；
+   - 断言超限 Gzip 压缩炸弹触发 413 熔断不撑爆内存；
+   - 断言同场战斗重复上传命中 fight_fingerprint 去重且 Parse 桶样本数不重复增加；
+   - 断言触发防刷限流阈值时返回规范 429 错误。
 ```
 - **【强制验收命令】**：
 ```powershell
-cd backend && uv run alembic upgrade head && uv run ruff check . && uv run mypy app && uv run pytest tests/test_anonymize_and_ratelimit.py -v
+cd backend && uv run alembic upgrade head && uv run ruff check . && uv run mypy app && uv run pytest tests/test_security_and_dedup.py -v
 ```
 
 ---
 
-## Step 09 · 全量 FastAPI 业务接口（含分 Boss 进度、尝试历史、Parse 排行与对比）
+## Step 09 · 全量 FastAPI 业务接口（鉴权、批量拼装、进度/历史、角色/配装、分心法、对比与排行）
 
 - **前置依赖**：Step 08 全部通过。
 - **【严格执行 Prompt】**：
@@ -299,21 +309,26 @@ cd backend && uv run alembic upgrade head && uv run ruff check . && uv run mypy 
 请严格依据 docs/01_产品与技术架构开发总纲.md 第 6.1 节，执行【Step 09：FastAPI 全量 REST & SSE 接口层】。
 
 必须完成的产出（backend/app/api/v1/）：
-1. reports.py：上传接口（含 anonymous 开关与所属 campaign_id）、SSE 实时进度推送、生成只读匿名分享链接。
-2. progression.py：
+1. auth.py & site_meta.py：
+   - POST /auth/register、/auth/login、/auth/refresh、GET /auth/me；
+   - GET /site/support-meta：返回动态月度服务器账单公示与纯纪念支持小站鸣谢墙数据。
+2. reports.py：支持**单文件或批量多文件一次上传**（自动拼装同团老1~老5全通进度归入同一 report_id，接入压缩炸弹防护与重复战斗提示，含 anonymous 开关与所属 campaign_id）、SSE 实时进度推送、生成公开/匿名只读短链接口、短链解析接口 GET /share/{short_code}（支撑战报二维码扫码精准跳转至整本/分Boss/单波次详情页）、本人删除报告接口。
+3. progression.py（三层战斗报告、分 Boss 汇总与尝试历史）：
+   - GET /reports/{report_id}/raid-summary：整本总体战斗报告（通关进度、耗时拆解、老1~老N 卡片摘要、整本“团队贡献大”MVP 榜、整本“失误多与拉脱归因”榜，支持 ?include_wipes=&include_reset_wipes= 切换口径）；
+   - GET /reports/{report_id}/bosses/{boss_index}/summary：分 Boss 分卷汇总（该首领全部击杀/灭团/拉脱波次与归因明细 + 跨全波次加权贡献与累计失误汇总）；
    - GET /reports/{report_id}/progression：单次报告分首领进度（老1~老N 卡片摘要、击杀状态、把数、最佳血量%）；
-   - GET /progression/attempts：支持按 raid_id、boss_index（第几个首领）、campaign_id、player_name、is_kill、max_phase、include_reset_wipes 组合查询历史尝试记录，并返回开荒血量收敛曲线序列数据。
-3. fights.py：overview、marginal-simulate（实时换人模拟器，支持传排除老板名单/指定替换人/献祭时间/小队增益策略）、deaths、healing、mitigation、buffs、mechanics、rotation/{player_id}、tank（全部支持 ?start_ms=&end_ms= 局部时间重算与 ?anon_token= 服务端脱敏）。
-4. scoring.py：评分预设 CRUD（预设只读保护 + 自定义预设保存）与 POST /fights/{fight_id}/rescore 实时调权重/切基准重算接口。
-5. characters.py & gear_import.py（仿 FFLogs 角色主页与配装导入）：
+   - GET /progression/attempts：支持按 raid_id、boss_index（第几个首领）、campaign_id、player_name、pull_outcome、max_phase、include_reset_wipes 组合查询历史尝试记录，并返回开荒血量收敛曲线序列数据。
+4. fights.py：overview、marginal-simulate（实时换人模拟器，支持传排除老板名单/指定替换人/献祭时间/小队增益策略）、deaths、healing、mitigation、buffs、mechanics、rotation/{player_id}、tank（全部支持 ?start_ms=&end_ms= 局部时间重算与 ?anon_token= 服务端脱敏）。
+5. scoring.py：评分预设 CRUD（系统预设只读保护 + 登录用户保存个人自定义预设）与 POST /fights/{fight_id}/rescore 实时调权重/切基准重算接口。
+6. characters.py & gear_import.py（角色主页与配装导入）：
    - GET /characters/{server}/{name}：返回老 1 ~ 老 N 每个首领的 Best Parse %、Median Parse %、最高 rDPS/nDPS/omDPS/eHPS、击杀次数、全明星积分、周次成长曲线与当前生效配装；
-   - POST /characters/{character_id}/gear/import：支持配装器 JSON/编码解析与手动表单导入，校验属性合法性并落库；
+   - POST /characters/{character_id}/gear/import（需登录鉴权）：支持配装器 JSON/编码解析与手动表单导入，校验属性合法性并落库；
    - GET /characters/{character_id}/gear/benchmark：聚合该 Boss 同心法 95%+ 高分玩家的面板属性流派分布并与当前配装对比。
-6. stats.py（分心法百分位对比）：
+7. stats.py（分心法百分位对比）：
    - GET /stats/kungfu-comparison：按 Boss / 难度 / 指标（rDPS|nDPS|omDPS|eHPS）返回全心法 P25/P50/P75/P90/P95/P99 箱线图分布，以及单心法直方图分位锚点（计算距下一色标差值）。
-7. compare.py：多场次日志轴对齐对比（支持按开怪 0s 或指定阶段节点对齐 2~5 场战斗，输出累计伤害差值与压阶段时长差）。
-8. rankings.py：全站 Parse 分位排行与全明星积分榜（按 patch_version / boss_id / difficulty / kungfu_id / gear_tier 筛选，自动过滤 is_hidden_opt_out，样本 < 20 返回 is_low_sample=True 提示）及玩家 Opt-out 退榜申请接口。
-9. 编写端到端 API 契约测试 tests/test_api_e2e.py（使用 httpx AsyncClient 测试上传合成日志 -> 解析完成 -> 查询所有核心接口、角色主页、配装导入、分心法对比与匿名链接）。
+8. compare.py：多场次日志轴对齐对比（支持按开怪 0s 或指定阶段节点对齐 2~5 场战斗，输出累计伤害差值与压阶段时长差）。
+9. rankings.py：全站 Parse 分位排行与全明星积分榜（按 patch_version / boss_id / difficulty / kungfu_id / gear_tier 筛选，自动过滤 is_hidden_opt_out，样本 < 20 返回 is_low_sample=True 提示）及玩家 Opt-out 退榜申请接口（需登录鉴权）。
+10. 编写端到端 API 契约测试 tests/test_api_e2e.py（使用 httpx AsyncClient 测试注册登录 -> 批量上传合成日志 -> 解析完成 -> 查询所有核心接口、角色主页、配装导入、分心法对比、账单公示与匿名链接）。
 ```
 - **【强制验收命令】**：
 ```powershell
@@ -322,29 +337,53 @@ cd backend && uv run ruff check . && uv run mypy app && uv run pytest tests/test
 
 ---
 
-## Step 10 · React 前端第一部分（上传、分 Boss 进度与尝试历史、核心 5 大复盘 Tab）
+## Step 10 · 前端 UI/UX 设计定稿与 Design Tokens 冻结（前端编码前置门禁）
 
-- **前置依赖**：Step 09 全部通过。
+- **前置依赖**：Step 09 全部通过，且发起人已确认整体视觉方向。
 - **【严格执行 Prompt】**：
 ```text
-你是资深前端可视化工程师。请严格依据 docs/01_产品与技术架构开发总纲.md 第 6.2 节与 docs/03_工程开发规范与合规门禁.md 第 3 节，执行【Step 10：React 核心复盘前端】。注意：仅对齐功能与数据交互，**严禁照搬 FFLogs 的 UI 与排版**，视觉样式需完全依赖后续确认的 UI/UX 设计稿与 Tailwind/CSS 变量 Token，保证页面布局与业务组件松耦合。
+你是资深产品设计师与前端设计系统专家。在进入 React 业务页面编码前，执行【Step 10：前端 UI/UX 设计定稿与 Design Tokens 冻结】。
+硬性约束：仅参考 FFLogs 的功能逻辑，**严禁照搬 FFLogs 的 UI 风格与页面排版**！
+
+必须完成的产出：
+1. 撰写 docs/07_前端UI与交互设计规范.md（严格遵守中文文档命名规范并同步登记至 docs/00_文档总导航.md）：
+   - 确立独立原创的视觉语言、色彩系统（背景层级、主强调色、语义色、Parse 分位色标）、字阶与等宽数字排版（tabular-nums）；
+   - 确立全局导航形态、8 大复盘 Tab 的信息密度与排版线框（解决数据密集不杂乱问题）；
+   - 确立**移动端/窄屏分享页响应式规范**（保证团长把报告链接/战报分享到 QQ 群或微信时，团员手机点开核心总览、死亡摘要与战报卡片清晰可读不挤爆）。
+2. 在 frontend/src/styles/tokens.css 与 tailwind.config.ts 中固化全部 CSS Variables Design Tokens 与 ECharts 主题配置（frontend/src/components/charts/chartTheme.ts），确保后续 Step 11/12 零硬编码色值。
+3. 停下等待发起人确认设计规范后，再进入 Step 11。
+```
+- **【强制验收命令】**：
+```powershell
+cd frontend && pnpm tsc --noEmit && pnpm build
+```
+
+---
+
+## Step 11 · React 前端核心（批量 Gzip 预压缩上传、分 Boss 进度与尝试历史、核心 5 大复盘 Tab）
+
+- **前置依赖**：Step 10 设计规范获确认且构建通过。
+- **【严格执行 Prompt】**：
+```text
+你是资深前端可视化工程师。请严格依据 docs/01_产品与技术架构开发总纲.md 第 6.2 节、docs/03_工程开发规范与合规门禁.md 第 3 节与 docs/07_前端UI与交互设计规范.md，执行【Step 11：React 核心复盘前端】。严禁照搬 FFLogs 排版，全部颜色与布局严格读取 Design Tokens！
 
 必须完成的产出（位于 frontend/src/）：
 1. API 层与状态层：
-   - types/api.ts（严格镜像后端 Pydantic 响应类型，0 any）、api/client.ts、TanStack Query hooks；
-   - stores/useReportStore.ts（管理当前 fightId、全局刷选时间窗 [startMs, endMs]、匿名 token）。
+   - types/api.ts（严格镜像后端 Pydantic 响应类型，0 any）、api/client.ts（自动附带 JWT 与过期静默刷新）、TanStack Query hooks；
+   - stores/useReportStore.ts（管理当前 fightId、全局刷选时间窗 [startMs, endMs]、匿名 token）与 stores/useAuthStore.ts（轻量登录/游客态切换）。
 2. 基础视觉与合规组件：
    - 双模式可插拔图标组件 <GameIcon type="kungfu|skill|buff" id={id} />（默认 VITE_ICON_SOURCE=jx3_assets 加载配置化剑三图标映射，加载失败自动降级；切换 VITE_ICON_SOURCE=builtin_svg 时全站无缝呈现原创 SVG + 色块双字徽章）；
-   - 心法徽章 <KungfuBadge />、职责图标 <RoleIcon />、全站统一 Parse 色标 <ParseBadge />、全局 <BaseChart />（ECharts 响应式深色封装）、页脚 <LegalDisclaimer /> 与低调“支持小站”鸣谢弹窗组件 <SupportSiteModal />（附服务器月度账单公示区与纯纪念鸣谢名单）。
-3. 页面实现：
-   - UploadPage.tsx：拖拽上传 .jcl/.zip，前端**使用浏览器原生 CompressionStream('gzip') 自动预压缩纯文本日志**（显示原始大小 -> 压缩后大小对比），可选“上传即匿名”与绑定开荒战役、SSE 实时进度条。
-   - ProgressionPage.tsx：顶部副本进度条 + 老 1 ~ 老 N 首领卡片网格；下方展开所选首领的 ECharts 开荒血量收敛曲线 + 尝试历史表（支持筛拉脱/仅看击杀/多选 2~5 把跳转对比）。
+   - 心法徽章 <KungfuBadge />、职责图标 <RoleIcon />、全站统一 Parse 色标 <ParseBadge />、全局 <BaseChart />（读取 chartTheme.ts，不硬编码主题色）、页脚 <LegalDisclaimer /> 与从 /site/support-meta 动态拉取数据的 <SupportSiteModal />（月度账单透明进度条 + 纯纪念鸣谢墙）。
+3. 页面实现（均需满足移动端分享页基础可读性）：
+   - UploadPage.tsx：支持**单文件、批量多选与拖入整个文件夹**上传 .jcl/.csv/.zip（自动拼装老1~老5全通进度），前端**使用浏览器原生 CompressionStream('gzip') 自动预压缩纯文本日志**（显示原始大小 -> 压缩后大小对比），可选“上传即匿名”与绑定开荒战役、SSE 实时进度条与重复日志提示；解析完成后自动跳转至整本总体战斗报告页 RaidSummaryPage。
+   - RaidSummaryPage.tsx（**第一层·整本总体战斗报告默认落地页**）：展示整本通关进度与耗时拆解、**整本团队贡献大（T/奶/DPS MVP）榜**、**整本失误多与拉脱归因榜（默认含所有灭团/拉脱波次，支持一键切“仅击杀/含灭团/含拉脱”）**、整本一键总结复制/长图导出，以及老 1 ~ 老 N 分首领分卷卡片（标出击杀/灭团/拉脱次数与主因）。
+   - ProgressionPage.tsx（**第二层·分 Boss 汇总与尝试历史**）：点击任意首领展开该首领全波次汇总（含全部拉脱与灭团波次卡片、先手开怪者与灭团主因）、ECharts 开荒血量收敛曲线与尝试历史表（支持筛拉脱/仅看击杀/多选 2~5 把跳转对比，点击任意波次进入第三层单波次复盘）。
    - FightReportPage.tsx 全局顶栏（首领与把数切换器、全局时间区间刷选条、一键匿名分享、战报入口）+ 核心复盘 Tab：
      - Tab 1（输出总览与增益桑基图）：五维 DPS 主表（n/p/r/im/omDPS，tabular-nums 对齐）+ 桑基图；
-     - Tab 3（死亡复盘）：死亡列表（高亮首死）+ 致死前 15s 血量折线图与逐帧事件表双向高亮联动 + 死因标签；
-     - Tab 4（治疗分析）：有效/溢出堆叠图、护盾有效/浪费对比、反事实救命治疗榜、高压窗口治疗；
+     - Tab 3（死亡复盘）：死亡列表（高亮首死）+ 致死前 15s 重构血量折线图与逐帧事件表双向高亮联动 + 死因标签；
+     - Tab 4（治疗分析）：有效/溢出堆叠图、护盾化解与欠疗吸收对比、反事实救命治疗榜、高压窗口治疗；
      - Tab 5（减伤与承伤）：全团/主 T 减伤链甘特图（叠标 Boss 高压竖线、高亮顶掉冲突与空窗期）；
-     - Tab 6（增益与协同）：有效覆盖率热力矩阵、爆发对齐度排行、战前小药/阵眼核查表。
+     - Tab 6（增益与协同）：有效覆盖率热力矩阵、爆发对齐度排行、战前小药（含增量日志防误判提示）/阵眼核查表。
 
 合规与质量红线：
 - 严禁出现 any、严禁在业务组件硬编码图标 URL（必须走 <GameIcon />）、严禁往 Git 仓库提交游戏原图二进制、严禁使用侮辱性文案。
@@ -356,62 +395,101 @@ cd frontend && pnpm tsc --noEmit && pnpm lint && pnpm build
 
 ---
 
-## Step 11 · React 前端第二部分（换人模拟器、分职责评分雷达图、机制/循环/T、战报长图、对比与排行）
+## Step 12 · React 前端高阶模块 + 个人冲榜生态 + Playwright 全链路 E2E 冒烟测试
 
-- **前置依赖**：Step 10 全部通过。
+- **前置依赖**：Step 11 全部通过。
 - **【严格执行 Prompt】**：
 ```text
-请严格依据 docs/01_产品与技术架构开发总纲.md 第 3.2、3.7、3.8、3.10 节与第 6.2 节，执行【Step 11：高阶交互模块、分职责评分、长图战报与独立工具页】。
+请严格依据 docs/01_产品与技术架构开发总纲.md 第 3.2、3.7、3.8、3.10、3.11 节与 docs/07_前端UI与交互设计规范.md，执行【Step 12：高阶交互模块、个人冲榜生态与 Playwright 全链路 E2E 冒烟】。
 
-必须完成的产出（位于 frontend/src/）：
+必须完成的产出（位于 frontend/）：
 1. 阵容优化模拟器（嵌入 Tab 1）：
    - 内边际献祭时间滑块（拖动 t_sac 实时调用接口重排献祭优先级）；
    - 外边际换人模拟器（勾选排除老板名单、选择“换出成员 A + 换入目标 V”、切换小队增益策略，实时展示预计团队总 DPS 变化 ΔF 与功能缺失告警）。
 2. Tab 2 · 分职责个人贡献加权评分（RoleScoresTab）：
    - 分设 DPS / 治疗 / 坦克 三个独立榜单，展示 0~100 综合分与 S/A/B/C/D 徽章；
-   - 支持切换“团内相对 / 全站同心法”基准、切换预设（官方/开荒/竞速）及**拖动自定义权重滑块实时调用 /rescore 重算**；
+   - 支持切换“团内相对 / 全站同心法”基准、切换预设（官方/开荒/竞速）及拖动自定义权重滑块实时调用 /rescore 重算；
    - 点击任意成员滑出右侧抽屉：展示 ECharts 四维能力雷达图 + 透明逐项加减分账单。
 3. Tab 7（机制与团长工具）：犯错榜（带自定义扣分/罚款文本一键复制）、转火延迟排行、打断/驱散明细。
 4. Tab 8（循环体检与坦克专项）：成员选择器查看 GCD 空转/会心 Z-score/DOT 覆盖；坦克视图展示 OT 事件表、强仇链与承伤平滑度曲线。
-5. 一键复盘战报弹窗（components/poster/ReportPosterModal.tsx）：支持一键复制适配 QQ/YY/KOOK 的文字战报，以及勾选模块后通过 html-to-image 导出高清 PNG 长图卡片（底部自动附带非官方声明）。
-6. 个人冲榜与独立页面（功能对标 FFLogs，UI/排版遵循后续定稿设计，不仿照 FFLogs）：
-   - CharacterProfilePage.tsx（角色个人主页）：区服+角色名检索、全明星积分与中位分位摘要、老 1 ~ 老 N 首领最佳/中位 Parse % 战绩表（点击定位同心法直方图）、周次成长折线图；内置 <GearImportModal />（支持配装器 JSON/编码粘贴与手动面板微调）及同心法 95%+ 高分流派属性对标图表。
+5. 一键复盘战报弹窗（components/poster/ReportPosterModal.tsx）：支持整本总体战报、分 Boss 汇总战报与单波次战报三种层级；提供一键复制适配 QQ/YY/KOOK 的文字战报，以及勾选模块后通过 html-to-image 导出高清 PNG 长图卡片；**长图底部必须使用 qrcode 库自动嵌入高容错短链二维码（`/r/{short_code}` + 精准层级参数，匿名模式下强制绑定匿名短链防泄密，附“扫码直达站点查看交互详情”提示与非官方免责小字）**。
+6. 个人冲榜与独立页面（功能对标 FFLogs，UI/排版严格遵守 docs/07_前端UI与交互设计规范.md）：
+   - CharacterProfilePage.tsx（角色个人主页）：区服+角色名检索、全明星积分与中位分位摘要、老 1 ~ 老 N 首领最佳/中位 Parse % 战绩表（点击定位同心法直方图）、周次成长折线图；内置 <GearImportModal />（配装器 JSON/编码粘贴与手动面板微调）及同心法 95%+ 高分流派属性对标图表。
    - ClassStatsPage.tsx（分心法百分位对比页）：按 Boss/难度切换查看全心法在 P99/P95/P90/P75/P50/P25 下的 rDPS / nDPS / omDPS / eHPS ECharts 箱线图与横条梯队榜。
    - ComparePage.tsx（多场次时间轴对齐对比：开怪/转阶段对齐、累计伤害差值曲线、压阶段时长差）；
-   - RankingsPage.tsx（全站 Parse 与全明星排行榜：赛季/Boss/心法/装分档位筛选、冷启动样本提示、退榜隐藏入口）。
+   - RankingsPage.tsx（全站 Parse 与全明星排行榜：赛季/Boss/心法/装分档位筛选、冷启动样本提示、登录后 Opt-out 退榜管理）。
+7. 编写 Playwright E2E 冒烟测试（frontend/e2e/smoke.spec.ts）：
+   - 覆盖桌面端（1440×900）与手机分享视口（390×844）：上传合成日志 -> 等待 SSE 完成 -> 校验整本总体报告/分Boss拉脱汇总/单波次复盘/角色主页/战报二维码短链 `/r/{short_code}` 跳转详情页渲染无控制台报错、匿名短链无真实角色名泄露。
 ```
 - **【强制验收命令】**：
 ```powershell
-cd frontend && pnpm tsc --noEmit && pnpm lint && pnpm build
+cd frontend && pnpm tsc --noEmit && pnpm lint && pnpm build && pnpm test:e2e
 ```
 
 ---
 
-## Step 12 · 百万事件压测、端到端回归与合规/上线审计
+## Step 13 · 百万事件压测、真实「英雄洛阳之战」全通对账与静态合规审计
 
-- **前置依赖**：Step 11 全部通过。
+- **前置依赖**：Step 12 全部通过。
 - **【严格执行 Prompt】**：
 ```text
-你是质量保障与发布工程师。请执行【Step 12：性能压测、全量回归与上线合规审计】。
+你是质量保障与数值核验工程师。请执行【Step 13：性能压测、真实样本端到端数值对账与静态合规审计】。
 
 必须完成的产出：
-1. 编写 backend/tests/benchmark_1m_events.py：
-   - 生成 100 万行合成 25 人英雄战斗事件（约 100MB 文本），测量端到端解析 + Parquet 落盘 + Numba 反事实引擎 + 全部 8 大分析器 + 三职责打分的总耗时与峰值内存（验收目标：耗时 <= 8s，峰值内存 <= 1GB），以及换人模拟器重算响应（目标 <= 200ms）。
-   - 若未达标，分析瓶颈并优化至达标为止。
-2. 编写静态合规审计脚本 scripts/compliance_audit.py（可接入 CI）：
+1. 性能压测脚本 backend/tests/benchmark_1m_events.py：
+   - 生成 100 万行合成 25 人英雄战斗事件（约 100MB 文本），测量端到端解析 + Parquet 落盘 + Numba 反事实引擎 + 全部 8 大分析器 + 三职责打分的总耗时与峰值内存（验收目标：耗时 <= 8s，峰值内存 <= 1GB），以及换人模拟器重算响应（目标 <= 200ms）。若未达标则剖析瓶颈并优化至达标。
+2. 真实样本端到端交叉验证脚本 backend/tests/verify_real_luoyang.py：
+   - 使用本地采集的「25人英雄·洛阳之战」全通 5 首领真实样本（突利和顺、田承嗣、伊曼·寂夜/逐焰、阿史那承庆、史朝义，不入 Git 仓库，通过环境变量 REAL_SAMPLE_DIR 指定路径），跑通全链路解析、批量拼装老1~老5进度、rDPS/imDPS/omDPS 5 大数学定律断言、缺血量积分死亡重构、治疗溢出/欠疗与阵眼小队聚类；
+   - 与 JX3BOX/茗伊公开总伤/总治疗/死亡次数交叉对账（要求核心总伤与有效治疗误差 < 0.5%）。
+3. 静态合规与规范审计脚本 scripts/compliance_audit.py（可接入 CI）：
    - 检查公开 Git 仓库内不存在直接提交的客户端解包图片二进制，且所有图标均通过 <GameIcon /> 渲染；
    - 验证 VITE_ICON_SOURCE=builtin_svg 兜底模式构建与渲染零报错；
    - 扫描代码库是否存在黑名单侮辱性文案词库；
-   - 扫描 backend 是否误引入内存读取/抓包/键鼠模拟类违禁依赖；
-   - 验证 <LegalDisclaimer />（含版权归属与 24h 联系即删邮箱）在主布局中被渲染。
-3. 创建生产部署配置 docker-compose.prod.yml 与 docs/06_生产部署与运维指南.md（涵盖环境配置、数据库备份、ICP/公安备案指引与 VITE_ICON_SOURCE 1 分钟紧急切换逃生舱操作步骤；并确保 scripts/compliance_audit.py 同时校验 docs/ 下所有 .md 文档均符合「两位序号_简体中文标题.md」命名规范）。
-4. 运行全量门禁（G1~G5 + 压测 + 合规审计），输出最终验收报告。
+   - 扫描 backend 是否误引入内存读取/抓包/键鼠模拟类违禁依赖，以及是否存在违规付费墙代码；
+   - 验证 <LegalDisclaimer />（含版权归属与 24h 联系即删邮箱）在主布局中被渲染；
+   - 验证 docs/ 目录下所有 .md 文档严格符合「两位序号_简体中文标题.md」命名规范且全部登记在 docs/00_文档总导航.md。
 ```
 - **【强制验收命令】**：
 ```powershell
 python scripts/compliance_audit.py
 cd backend && uv run ruff check . && uv run mypy app && uv run pytest -v && uv run python tests/benchmark_1m_events.py
-cd ../frontend && pnpm tsc --noEmit && pnpm lint && pnpm build
+cd ../frontend && VITE_ICON_SOURCE=builtin_svg pnpm build && pnpm build
+```
+
+---
+
+## Step 14 · 生产容器化、反向代理（HTTPS + SSE）、CI 流水线、站长运维 CLI 与上线指南
+
+- **前置依赖**：Step 13 全部通过。
+- **【严格执行 Prompt】**：
+```text
+你是 DevOps 与站点可靠性工程师（SRE）。请执行【Step 14：生产级部署、反向代理、CI 自动化与站长运维体系】，确保小站可直接上线公网并稳定低成本运行。
+
+必须完成的产出：
+1. 生产容器化配置：
+   - backend/Dockerfile（Python 3.12 多阶段构建，非 root 用户运行，内置 Worker 启动预热脚本 scripts/warmup_numba.py 消除首次请求 Numba 冷编译卡顿）；
+   - frontend/Dockerfile（多阶段 pnpm build -> 轻量静态资源镜像）；
+   - docker-compose.prod.yml（编排 Nginx/Caddy、FastAPI、ARQ Parse Worker、ARQ Cleanup Cron Worker、PostgreSQL 16、Redis 7、MinIO/外置 OSS，配资源内存限额与健康检查）。
+2. 反向代理与 HTTPS 配置（deploy/Caddyfile 与 deploy/nginx.conf 二选一模板）：
+   - 自动 HTTPS（Let's Encrypt）、开启静态资源长期缓存与 Brotli/Gzip；
+   - 上传路由显式放宽 client_max_body_size 120m；
+   - SSE 进度推送路由（/api/v1/reports/*/progress）强制关闭 proxy_buffering off、设置 proxy_read_timeout 300s，确保实时进度条流畅不卡死。
+3. 数据备份与基础运维脚本（deploy/scripts/）：
+   - backup_pg.sh：PostgreSQL 每日自动 pg_dump + Zstd 压缩并滚动保留 14 天（含一键恢复说明）；
+   - check_disk_health.sh：磁盘与 Parquet 存储水位告警脚本。
+4. 站长轻量运维 CLI（backend/app/cli/admin.py）：
+   - recalc-patch：新赛季更新 game_data/patches/ 后批量重算历史报告并刷新 Parse 桶；
+   - delete-report：应急下架违规/版权异议报告（联动清理对象存储与 PG 记录）；
+   - update-support-meta：无需改代码更新月度服务器账单进度与「支持小站」鸣谢名单。
+5. GitHub Actions CI 流水线（.github/workflows/ci.yml）：
+   - PR 与主干推送自动执行：G1（ruff+mypy）、G2（frontend tsc+lint+双模式 build）、G3（5 大数学门禁）、G4（安全与去重门禁）、compliance_audit.py。
+6. 编写生产上线文档 docs/06_生产部署与运维指南.md（同步登记至 docs/00_文档总导航.md）：
+   - 涵盖 4C8G 轻量云（¥50~150/月）一步部署步骤、国内 ICP 与公安备案指引、HTTPS 证书配置、备份恢复演练、以及收到版权异议时 **1 分钟切换 VITE_ICON_SOURCE=builtin_svg 逃生舱** 的标准 SOP。
+```
+- **【强制验收命令】**：
+```powershell
+python scripts/compliance_audit.py
+docker compose -f docker-compose.prod.yml config
 ```
 
 ---
